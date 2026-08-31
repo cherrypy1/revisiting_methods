@@ -26,7 +26,7 @@ class DPGAdapter(BenchmarkAdapter):
                 for f in sorted(d.glob("*.txt"))]
 
     def evaluate(self, items, workdir):
-        workdir = Path(workdir)
+        workdir = Path(workdir).resolve()
         imgs = workdir / "imgs"
         imgs.mkdir(parents=True, exist_ok=True)
         by_prompt = {}
@@ -36,12 +36,14 @@ class DPGAdapter(BenchmarkAdapter):
                 by_prompt[it.prompt.id] = it.item_id
 
         root = env_path("DPG_ROOT", Path.home() / "ELLA")
-        compute = root / "dpg_bench" / "compute_dpg_bench.py"
+        compute = Path(__file__).with_name("dpg_runner.py")
         res = workdir / "dpg_score.txt"
+        env = os.environ.copy()
+        env["DPG_ROOT"] = str(root)
         run(["accelerate", "launch", "--num_machines", "1", "--num_processes", "1",
              "--mixed_precision", "fp16", "--main_process_port", os.environ.get("DPG_PORT", "29500"),
              compute, "--image-root-path", imgs, "--resolution", "1024", "--pic-num", "1",
-             "--vqa-model", "mplug", "--res-path", res], cwd=root)
+             "--vqa-model", "mplug", "--res-path", res], cwd=root, env=env)
 
         metrics = {}
         for line in res.read_text().splitlines():
@@ -55,6 +57,13 @@ class DPGAdapter(BenchmarkAdapter):
             iid = by_prompt.get(Path(parts[0].strip()).stem)
             if iid:
                 metrics[iid] = {"dpg": score}
+
+        for item in items:
+            if item.sample_idx == 0 and item.item_id not in metrics:
+                metrics[item.item_id] = {
+                    "dpg_failed": True,
+                    "error": "DPG scorer returned no score",
+                }
         return metrics
 
     def summarize(self, metrics, prompts):

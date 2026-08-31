@@ -50,7 +50,7 @@ def run_shard(shard_path) -> None:
 
 def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
     refs = [ItemRef.parse(i) for i in shard.item_ids]
-    pending = [r for r in refs if not gen_done(paths, r)]
+    pending = [r for r in refs if not gen_done(paths, r, shard.fingerprint)]
     log.info("gen: %d/%d pending", len(pending), len(refs))
     if not pending:
         return
@@ -58,9 +58,15 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
     bench = get_benchmark(shard.bench)
     # key by (category, id): OneIG ids are unique only within a category
     pmap = {(p.category, p.id): p for p in bench.prompts()}
-    cfg = method_config_path(shard.model, shard.config)
-    if cfg is None:
-        raise FileNotFoundError(f"no method config for {shard.model}/{shard.config}")
+    run_data = read_json(shard.run_config) if shard.run_config else None
+    if run_data:
+        if run_data.get("fingerprint") != shard.fingerprint:
+            raise RuntimeError("shard fingerprint does not match run.json")
+        cfg = run_data["model_config"]
+    else:
+        cfg = method_config_path(shard.model, shard.config)
+        if cfg is None:
+            raise FileNotFoundError(f"no method config for {shard.model}/{shard.config}")
     try:
         handle = get_model(shard.model).load(cfg)
     except Exception as e:
@@ -69,7 +75,8 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
             p = pmap.get((ref.category, ref.prompt_id))
             text = p.text if p is not None else ""
             side = build_sidecar(ref, text=text, seed=shard.seed + ref.sample_idx,
-                                 params={}, gen_time_s=0.0, status="failed")
+                                 params={}, gen_time_s=0.0, status="failed",
+                                 run_fingerprint=shard.fingerprint)
             side["error"] = f"model load failed: {e}"
             write_json_atomic(paths.sidecar(ref), side)
         return
@@ -85,11 +92,18 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
             log.debug("gen %s (%d/%d)", ref.item_id, n, len(pending))
             t0 = time.time()
             try:
-                img = handle.generate(p.text, seed=seed, n=1)[0]
+                override = None
+                if run_data:
+                    override = (run_data.get("subjects") or {}).get(
+                        f"{ref.category}/{ref.prompt_id}"
+                    )
+                extra = {"subjects": override} if override is not None else {}
+                img = handle.generate(p.text, seed=seed, n=1, **extra)[0]
             except Exception as e:  # isolate per-item failures
                 log.error("gen FAILED %s: %s", ref.item_id, e)
                 side = build_sidecar(ref, text=p.text, seed=seed, params=params,
-                                     gen_time_s=0.0, status="failed")
+                                     gen_time_s=0.0, status="failed",
+                                     run_fingerprint=shard.fingerprint)
                 side["error"] = str(e)
                 write_json_atomic(paths.sidecar(ref), side)
                 continue
@@ -100,9 +114,19 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
             tmp = ip.with_name(ip.name + ".tmp")
             img.save(tmp, format="PNG")
             os.replace(tmp, ip)
-            write_json_atomic(paths.sidecar(ref),
-                              build_sidecar(ref, text=p.text, seed=seed, params=params,
-                                            gen_time_s=round(dt, 3)))
+            metadata = handle.metadata() if hasattr(handle, "metadata") else None
+            write_json_atomic(
+                paths.sidecar(ref),
+                build_sidecar(
+                    ref,
+                    text=p.text,
+                    seed=seed,
+                    params=params,
+                    gen_time_s=round(dt, 3),
+                    run_fingerprint=shard.fingerprint,
+                    attend=metadata,
+                ),
+            )
             meter.tick()
             if n % 5 == 0 or shard.verbose:
                 eta = meter.eta_s(len(pending) - n)
@@ -117,7 +141,7 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
 
 def _run_eval(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
     refs = [ItemRef.parse(i) for i in shard.item_ids]
-    have = [r for r in refs if gen_done(paths, r)]
+    have = [r for r in refs if gen_done(paths, r, shard.fingerprint)]
     if not have:
         log.warning("eval: no generated items")
         return
@@ -127,23 +151,54 @@ def _run_eval(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
     items = [GenItem(r.item_id, pmap[(r.category, r.prompt_id)],
                      paths.image(r), paths.sidecar(r), r.sample_idx)
              for r in have if (r.category, r.prompt_id) in pmap]
-    log.info("eval: %d items via %s", len(items), shard.bench)
+    pending = [
+        it
+        for it in items
+        if not eval_done(paths, ItemRef.parse(it.item_id), shard.fingerprint)
+    ]
+    log.info("eval: %d/%d pending via %s", len(pending), len(items), shard.bench)
 
     workdir = paths.root / "_evalwork" / shard.name
-    shutil.rmtree(workdir, ignore_errors=True)
-    workdir.mkdir(parents=True, exist_ok=True)
-    _heartbeat(paths, jobid, shard=shard.name, phase="eval", total=len(items))
+    if pending:
+        shutil.rmtree(workdir, ignore_errors=True)
+        workdir.mkdir(parents=True, exist_ok=True)
+        _heartbeat(paths, jobid, shard=shard.name, phase="eval",
+                   done=len(items) - len(pending), total=len(items))
 
-    metrics = bench.evaluate(items, workdir)
+        new_metrics = bench.evaluate(pending, workdir)
+        for it in pending:
+            metric = new_metrics.get(it.item_id, {})
+            if not metric:
+                continue
+            side = read_json(it.sidecar_path) or {}
+            side["metrics"] = metric
+            write_json_atomic(it.sidecar_path, side)
 
-    for it in items:
-        side = read_json(it.sidecar_path) or {}
-        side["metrics"] = metrics.get(it.item_id, {})
-        write_json_atomic(it.sidecar_path, side)
+    metrics = {}
+    completed_prompts = []
+    sidecars = paths.bench_dir(shard.model, shard.config, shard.bench).glob(
+        "*/*/sample_*.json"
+    )
+    for sidecar_path in sorted(sidecars):
+        side = read_json(sidecar_path) or {}
+        if shard.fingerprint and side.get("run_fingerprint") != shard.fingerprint:
+            continue
+        metric = side.get("metrics") or {}
+        item_id = side.get("item_id")
+        if not metric or not item_id:
+            continue
+        ref = ItemRef.parse(item_id)
+        prompt = pmap.get((ref.category, ref.prompt_id))
+        if prompt is None:
+            continue
+        metrics[item_id] = metric
+        completed_prompts.append(prompt)
 
-    summary = bench.summarize(metrics, [it.prompt for it in items])
+    summary = bench.summarize(metrics, completed_prompts)
     write_json_atomic(paths.summary_bench(shard.model, shard.config, shard.bench), summary)
     for cat, cell in (summary.get("by_category") or {}).items():
         write_json_atomic(paths.summary_category(shard.model, shard.config, shard.bench, cat), cell)
     log.info("eval done: overall=%s", summary.get("overall"))
-    _heartbeat(paths, jobid, shard=shard.name, phase="eval", done=len(items), total=len(items))
+    _heartbeat(paths, jobid, shard=shard.name, phase="eval",
+               done=sum(eval_done(paths, ItemRef.parse(it.item_id), shard.fingerprint) for it in items),
+               total=len(items))

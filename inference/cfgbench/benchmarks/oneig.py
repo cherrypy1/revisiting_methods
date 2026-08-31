@@ -19,6 +19,7 @@ from __future__ import annotations
 import ast
 import csv
 import os
+import re
 import subprocess
 import sys
 import time
@@ -84,6 +85,25 @@ def _cat_order(cats) -> list[str]:
     return [cat for cat in CAT_ORDER if cat in cats]
 
 
+def _text_gt_counts() -> dict[str, int]:
+    path = ONEIG_ROOT / "scripts" / "text" / "text_content.csv"
+    if not path.is_file():
+        return {}
+
+    counts = {}
+    with path.open() as f:
+        for row in csv.DictReader(f):
+            text = row.get("text_content", "")
+            cleaned = re.sub(
+                r"[^\u4e00-\u9fa5a-zA-Z0-9\sàâäéèêëîïôöùûüçÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ]",
+                "",
+                text,
+            )
+            normalized = re.sub(r"\s+", " ", cleaned).strip()
+            counts[row["id"]] = len(normalized.split())
+    return counts
+
+
 def _private_oneig_root(workdir: Path) -> Path:
     private = workdir / "oneig_root"
     private.mkdir(parents=True, exist_ok=True)
@@ -113,17 +133,21 @@ class OneIGAdapter(BenchmarkAdapter):
 
     def prompts(self):
         path = env_path("ONEIG_CSV", ONEIG_ROOT / "OneIG-Bench.csv")
+        text_gt_counts = _text_gt_counts()
         out = []
         with path.open() as f:
             for row in csv.DictReader(f):
                 short = CAT_SHORT.get(row.get("category"))
                 if short:
+                    meta = {"category": row.get("category")}
+                    if short == "text":
+                        meta["text_gt_count"] = text_gt_counts.get(row["id"], 0)
                     out.append(PromptSpec(id=row["id"], text=row["prompt_en"],
-                                          category=short, meta={"category": row.get("category")}))
+                                          category=short, meta=meta))
         return out
 
     def evaluate(self, items, workdir):
-        workdir = Path(workdir)
+        workdir = Path(workdir).resolve()
         imgs = workdir / "imgs"
         tag = self._tag(items)
         cats = _cat_order({it.prompt.category for it in items} & set(FAMILY))
@@ -200,12 +224,55 @@ class OneIGAdapter(BenchmarkAdapter):
             return {}
 
     def summarize(self, metrics, prompts):
-        from collections import Counter
-        cnt = Counter(p.category for p in prompts)
+        prompt_map = {(p.category, p.id): p for p in prompts}
+        by_category = {short: [] for short in FAMILY}
+        for item_id, metric in metrics.items():
+            parts = item_id.split("/")
+            if len(parts) < 6:
+                continue
+            category, prompt_id = parts[-3], parts[-2]
+            by_category.setdefault(category, []).append((prompt_id, metric))
+
         cats = {}
-        for short in FAMILY:
-            if short in self._agg:
-                cats[short] = {"score": self._agg[short], "n": cnt.get(short, 0)}
+        object_values = [m["alignment"] for _, m in by_category["object"]
+                         if "alignment" in m]
+        if object_values:
+            cats["object"] = {
+                "score": sum(object_values) / len(object_values),
+                "n": len(object_values),
+            }
+
+        reasoning_values = [m["reasoning"] for _, m in by_category["reasoning"]
+                            if "reasoning" in m]
+        if reasoning_values:
+            cats["reasoning"] = {
+                "score": sum(reasoning_values) / len(reasoning_values),
+                "n": len(reasoning_values),
+            }
+
+        text_rows = [(pid, m) for pid, m in by_category["text"]
+                     if all(key in m for key in ("ED", "CR", "WAC"))]
+        if text_rows:
+            ed = sum(m["ED"] for _, m in text_rows) / len(text_rows)
+            cr = sum(m["CR"] for _, m in text_rows) / len(text_rows)
+            weighted_wac = []
+            for prompt_id, metric in text_rows:
+                prompt = prompt_map.get(("text", prompt_id))
+                weight = (prompt.meta.get("text_gt_count", 0) if prompt else 0) or 1
+                weighted_wac.append((metric["WAC"], weight))
+            wac = sum(value * weight for value, weight in weighted_wac) / sum(
+                weight for _, weight in weighted_wac
+            )
+            score = 1 - min(100, ed) * (1 - cr) * (1 - wac) / 100
+            cats["text"] = {
+                "score": score,
+                "ED": ed,
+                "CR": cr,
+                "WAC": wac,
+                "n": len(text_rows),
+            }
+
         overall = ({"score": sum(c["score"] for c in cats.values()) / len(cats)}
                    if cats else {})
-        return {"by_category": cats, "overall": overall, "n": sum(cnt.values())}
+        return {"by_category": cats, "overall": overall,
+                "n": sum(c["n"] for c in cats.values())}

@@ -114,7 +114,7 @@ def _load_source_class(module_name: str, path: Path, class_name: str):
     return getattr(module, class_name)
 
 
-def _load_flux2_base(device):
+def _load_flux2_base(device, pretrained=None):
     import torch
 
     pipeline_class = _load_source_class(
@@ -133,7 +133,7 @@ def _load_flux2_base(device):
         kwargs["device_map"] = "cuda"
 
     pipe = pipeline_class.from_pretrained(
-        os.environ.get("FLUX2_MODEL_ID", FLUX2_MODEL_ID),
+        pretrained or FLUX2_MODEL_ID,
         **kwargs,
     )
     if "device_map" not in kwargs:
@@ -141,8 +141,13 @@ def _load_flux2_base(device):
     return pipe
 
 
-def _load_flux2_pipeline(method: str, device):
-    base = _load_flux2_base(device)
+def _load_flux2_pipeline(method: str, device, pretrained=None):
+    base = _load_flux2_base(device, pretrained)
+    if method == "pipeline":
+        pipeline_class = importlib.import_module(
+            "pipelines.flux2_klein_base.pipeline"
+        ).Flux2KleinComposablePipeline
+        return pipeline_class.from_pipe(base)
     if method in {"cfg", "no_cfg"}:
         return base
 
@@ -158,7 +163,7 @@ def _load_flux2_pipeline(method: str, device):
     return pipeline_class.from_pipe(base)
 
 
-def load_pipeline(pipeline_spec: Any, device):
+def load_pipeline(pipeline_spec: Any, device, pretrained=None):
     """Instantiate the pipeline. ``pipeline_spec`` is a callable, a module-path
     string with a ``pipeline(device)`` factory, or a dict {class, pretrained, params}."""
     import torch
@@ -169,7 +174,9 @@ def load_pipeline(pipeline_spec: Any, device):
     if isinstance(pipeline_spec, str):
         flux_prefix = "pipelines.flux2_klein_base."
         if pipeline_spec.startswith(flux_prefix):
-            return _load_flux2_pipeline(pipeline_spec.removeprefix(flux_prefix), device)
+            return _load_flux2_pipeline(
+                pipeline_spec.removeprefix(flux_prefix), device, pretrained
+            )
 
         module = importlib.import_module(pipeline_spec)
         factory = getattr(module, "pipeline", None)
@@ -257,6 +264,7 @@ class _DiffusersHandle(ModelHandle):
         self.pipe = pipe
         self.settings = settings
         self.device = device
+        self.last_metadata = None
 
     def params(self) -> dict:
         return self.settings.as_params()
@@ -270,7 +278,11 @@ class _DiffusersHandle(ModelHandle):
             kw["num_images_per_prompt"] = 1
             kw["generator"] = _make_generator(self.device, seed + i)
             imgs.append(_pipeline_call(self.pipe, prompt, kw).images[0])
+            self.last_metadata = getattr(self.pipe, "last_attend_metadata", None)
         return imgs
+
+    def metadata(self):
+        return self.last_metadata
 
     def close(self):
         try:
@@ -290,9 +302,15 @@ class DiffusersModelAdapter(ModelAdapter):
         self.name = name
 
     def load(self, config) -> _DiffusersHandle:
-        path = config["__path__"] if isinstance(config, dict) else config
-        spec, gen_params = load_config(str(path))
+        if isinstance(config, dict) and "__path__" not in config:
+            spec = config["pipeline"]
+            gen_params = dict(config.get("generation_params", {}))
+            pretrained = config.get("pretrained")
+        else:
+            path = config["__path__"] if isinstance(config, dict) else config
+            spec, gen_params = load_config(str(path))
+            pretrained = None
         settings = resolve_settings(gen_params)
         device = _pick_device()
-        pipe = load_pipeline(spec, device)
+        pipe = load_pipeline(spec, device, pretrained)
         return _DiffusersHandle(pipe, settings, device)

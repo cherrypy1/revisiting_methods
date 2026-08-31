@@ -3,6 +3,10 @@ __pycache__/
 venv/
 
 arxiv/
-other/
 a.md
+inference/outputs/
+legacy/other/outputs/
+legacy/other/*.tar.gz
+other/attend-and-excite/*.pdf
+other/papers/
 results/

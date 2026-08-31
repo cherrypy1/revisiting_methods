@@ -1,10 +1,9 @@
-# FLUX.2-klein-4B no-guidance baseline on a half-size OneIG subset.
+# FLUX.2-klein-4B no-guidance baseline on a full OneIG set.
 name: no_cfg_oneig
 models: [flux2_klein_base]
 configs: [no_cfg]
 benchmarks: [oneig]
 samples_per_prompt: {oneig: 1}
-limit: {oneig: 316}
 sample_seed: 0
 seed: 0
 pool:

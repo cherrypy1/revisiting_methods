@@ -17,8 +17,8 @@ from .base import BenchmarkAdapter, GenItem, PromptSpec
 from ._util import env_path, link_or_copy, run
 
 GENEVAL_ROOT = env_path("GENEVAL_ROOT", Path.home() / "geneval-bench")
-_DEFAULT_MM = ("mmdetection/configs/mask2former/"
-               "mask2former_swin-s-p4-w7-224_8xb2-lsj-50e_coco.py")
+_DEFAULT_MM = ("mmdetection-v2/configs/mask2former/"
+               "mask2former_swin-s-p4-w7-224_lsj_8x2_50e_coco.py")
 
 
 class GenEvalAdapter(BenchmarkAdapter):
@@ -38,7 +38,7 @@ class GenEvalAdapter(BenchmarkAdapter):
         return out
 
     def evaluate(self, items, workdir):
-        workdir = Path(workdir)
+        workdir = Path(workdir).resolve()
         bridge = workdir / "bridge"
         seen_meta = {}
         for it in items:

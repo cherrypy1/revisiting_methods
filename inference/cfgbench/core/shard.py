@@ -23,10 +23,15 @@ class Shard:
     category: str | None = None
     seed: int = 0
     verbose: bool = False
+    run_config: str | None = None
+    fingerprint: str | None = None
+    part: int | None = None
 
     @property
     def name(self) -> str:
         raw = f"{self.model}_{self.config}_{self.bench}_{self.category or 'all'}_{self.phase}"
+        if self.part is not None:
+            raw += f"_{self.part:04d}"
         return re.sub(r"[^A-Za-z0-9_.-]", "_", raw)
 
     def to_json(self) -> dict:

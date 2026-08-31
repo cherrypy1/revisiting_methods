@@ -1,21 +1,3 @@
-"""Uniform output layout + atomic sidecar IO. Core-owned; oblivious to model/bench.
-
-A campaign's results live under one root::
-
-    <out_root>/
-        manifest.jsonl  pool.json  events.jsonl  events.log  status.json  ALERT
-        heartbeats/<jobid>.json
-        logs/<jobid>__<shard>.log  logs/orchestrator.log
-        <model>/<config>/<bench>/<category>/<prompt_id>/
-            sample_<idx>.png
-            sample_<idx>.json          # per-image sidecar (prompt + params + metrics)
-        <model>/<config>/<bench>/<category>/_summary.json
-        <model>/<config>/<bench>/_summary.json
-        <model>/<config>/_summary.json
-
-Status is DERIVED from this tree (see gen_done / eval_done) — there is no central DB.
-"""
-
 from __future__ import annotations
 
 import json
@@ -88,30 +70,17 @@ class CampaignPaths:
     def __init__(self, out_root) -> None:
         self.root = Path(out_root)
 
-    # ---- campaign-level files ----
     @property
     def manifest(self):
         return self.root / "manifest.jsonl"
 
     @property
-    def pool(self):
-        return self.root / "pool.json"
+    def run_config(self):
+        return self.root / "run.json"
 
     @property
-    def events_jsonl(self):
-        return self.root / "events.jsonl"
-
-    @property
-    def events_log(self):
-        return self.root / "events.log"
-
-    @property
-    def status(self):
-        return self.root / "status.json"
-
-    @property
-    def alert(self):
-        return self.root / "ALERT"
+    def is_run(self):
+        return self.run_config.is_file()
 
     @property
     def heartbeats(self):
@@ -127,14 +96,14 @@ class CampaignPaths:
     def worker_log(self, jobid, shard):
         return self.logs / f"{jobid}__{shard}.log"
 
-    def orchestrator_log(self):
-        return self.logs / "orchestrator.log"
-
-    # ---- result tree ----
     def run_dir(self, model, config):
+        if self.is_run:
+            return self.root
         return self.root / model / config
 
     def bench_dir(self, model, config, bench):
+        if self.is_run:
+            return self.root / "items"
         return self.run_dir(model, config) / bench
 
     def category_dir(self, model, config, bench, category):
@@ -149,7 +118,6 @@ class CampaignPaths:
     def sidecar(self, ref: ItemRef):
         return self.item_dir(ref) / f"sample_{ref.sample_idx}.json"
 
-    # ---- summaries ----
     def summary_category(self, model, config, bench, category):
         return self.category_dir(model, config, bench, category) / "_summary.json"
 
@@ -166,8 +134,9 @@ class CampaignPaths:
 
 
 def build_sidecar(ref: ItemRef, *, text, seed, params, gen_time_s,
-                  status="ok", metrics=None) -> dict:
-    return {
+                  status="ok", metrics=None, run_fingerprint=None,
+                  attend=None) -> dict:
+    sidecar = {
         "item_id": ref.item_id,
         "model": ref.model,
         "config": ref.config,
@@ -182,11 +151,19 @@ def build_sidecar(ref: ItemRef, *, text, seed, params, gen_time_s,
         "status": status,
         "metrics": metrics or {},
     }
+    if run_fingerprint is not None:
+        sidecar["run_fingerprint"] = run_fingerprint
+    if attend is not None:
+        sidecar["attend"] = attend
+    return sidecar
 
 
-def gen_done(paths: CampaignPaths, ref: ItemRef) -> bool:
+def gen_done(paths: CampaignPaths, ref: ItemRef, fingerprint=None) -> bool:
     """Generation complete ⇔ sidecar present AND image decodable."""
-    return bool(read_json(paths.sidecar(ref))) and image_ok(paths.image(ref))
+    sidecar = read_json(paths.sidecar(ref))
+    if fingerprint is not None and (sidecar or {}).get("run_fingerprint") != fingerprint:
+        return False
+    return bool(sidecar) and image_ok(paths.image(ref))
 
 
 def gen_failed(paths: CampaignPaths, ref: ItemRef) -> bool:
@@ -195,7 +172,9 @@ def gen_failed(paths: CampaignPaths, ref: ItemRef) -> bool:
     return bool(side) and side.get("status") == "failed"
 
 
-def eval_done(paths: CampaignPaths, ref: ItemRef) -> bool:
+def eval_done(paths: CampaignPaths, ref: ItemRef, fingerprint=None) -> bool:
     """Eval complete ⇔ sidecar present with a non-empty metrics block."""
     side = read_json(paths.sidecar(ref))
+    if fingerprint is not None and (side or {}).get("run_fingerprint") != fingerprint:
+        return False
     return bool(side) and bool(side.get("metrics"))

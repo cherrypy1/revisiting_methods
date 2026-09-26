@@ -1,0 +1,290 @@
+{
+  "benchmark": "DPG-Bench",
+  "selection": {
+    "strategy": "one random prompt from each of 40 consecutive ranges after sorting all 1065 prompt IDs",
+    "seed": 20260911,
+    "source_size": 1065
+  },
+  "prompts": [
+    {
+      "id": "120",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 25},
+      "text": "In an otherwise silent room, the melodic rhythm of a recorder being played gently reverberates throughout the space. A single lantern with a hexagonal frame and intricate metalwork sits nearby, emitting a soft, warm light that flickers subtly, illuminating the immediate vicinity. The walls, which are painted a muted cream color, catch the lantern's glow, creating a cozy ambiance around the musician.",
+      "token_groups": [["otherwise silent", "room"], ["melodic", "rhythm"], ["recorder"], ["single", "lantern"], ["hexagonal", "frame"], ["intricate", "metalwork"], ["soft", "warm", "light"], ["muted", "cream", "color"], ["lantern's", "glow"], ["cozy", "ambiance"], ["musician"]]
+    },
+    {
+      "id": "139",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 45},
+      "text": "a pyramid-shaped tablet made of a smooth, matte grey stone stands in the foreground, its sharp edges contrasting with the wild, verdant foliage of the surrounding jungle. nearby, a crescent-shaped swing hangs from a sturdy tree branch, crafted from a polished golden wood that glimmers slightly under the dappled sunlight filtering through the dense canopy above. the swing's smooth surface and gentle curve invite a sense of calm amidst the lush greenery.",
+      "token_groups": [["pyramid-shaped", "tablet"], ["smooth", "matte", "grey", "stone"], ["sharp", "edges"], ["wild", "verdant", "foliage"], ["surrounding", "jungle"], ["crescent-shaped", "swing"], ["sturdy", "tree branch"], ["polished", "golden", "wood"], ["dappled", "sunlight"], ["dense", "canopy"], ["smooth", "surface"], ["gentle", "curve"], ["sense", "calm"], ["lush", "greenery"]]
+    },
+    {
+      "id": "156",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 64},
+      "text": "In a dimly lit room during the nighttime, a red, circular router casts a soft blinking light, indicating activity. Beside it, a paintbrush with bristles stained in hues of blue and green lies abandoned on a wooden desk. The surface of the desk is slightly cluttered, with various papers scattered around the still equipment.",
+      "token_groups": [["dimly lit", "room"], ["nighttime"], ["red", "circular", "router"], ["soft", "blinking", "light"], ["paintbrush"], ["bristles"], ["wooden", "desk"], ["surface"], ["various", "papers"], ["still", "equipment"]]
+    },
+    {
+      "id": "170",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 79},
+      "text": "Amidst the subtle lighting of a storefront display as dusk sets in, three striking neon green high heels captivate the attention of passersby. Each shoe features a sleek stiletto heel and is carefully arranged in a coordinated fashion, creating an eye-catching contrast against the shop's understated backdrop. Positioned off to one side, a mop with a silver, curved metal handle leans casually against the window, its presence adding an unexpected twist to the display's overall composition.",
+      "token_groups": [["subtle", "lighting"], ["storefront", "display"], ["dusk"], ["three", "striking", "neon green", "high heels"], ["sleek", "stiletto heel"], ["coordinated", "fashion"], ["eye-catching", "contrast"], ["understated", "backdrop"], ["mop"], ["silver", "curved", "metal", "handle"], ["window"], ["unexpected", "twist"], ["overall", "composition"]]
+    },
+    {
+      "id": "207",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 120},
+      "text": "A contemporary bathroom features a white hanging shelf, securely mounted on a pale blue wall, showcasing an assortment of toiletries. The items include a glass container of cotton swabs, a small plant in a terracotta pot, and an array of bottles with chrome caps reflecting the soft overhead light. Below the shelf, a plush cotton towel, perfectly fluffed and of a gentle lavender hue, hangs elegantly over a polished chrome towel bar.",
+      "token_groups": [["contemporary", "bathroom"], ["white", "hanging", "shelf"], ["pale", "blue", "wall"], ["assortment", "toiletries"], ["glass", "container"], ["cotton", "swabs"], ["small", "plant"], ["terracotta", "pot"], ["array", "bottles"], ["chrome", "caps"], ["soft", "overhead", "light"], ["plush", "cotton", "towel"], ["gentle", "lavender", "hue"], ["polished", "chrome", "towel bar"]]
+    },
+    {
+      "id": "220",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 135},
+      "text": "Three glossy billiards balls, each distinctly colored in solid hues of red, yellow, and blue, are captured in a dynamic roll across a vibrant green felt billiards table. In stark contrast, a pair of granite curling stones with colored handles rest motionless nearby, their polished surfaces reflecting the soft, ambient lighting of the room. The billiards balls, significantly smaller in size compared to the hefty curling stones, navigate the expanse of the table with ease and precision.",
+      "token_groups": [["Three", "glossy", "billiards balls"], ["solid", "hues"], ["dynamic", "roll"], ["vibrant", "green felt", "billiards table"], ["stark", "contrast"], ["pair", "granite", "curling stones"], ["colored", "handles"], ["polished", "surfaces"], ["soft", "ambient", "lighting"], ["room"], ["hefty", "curling stones"], ["expanse", "table"]]
+    },
+    {
+      "id": "261",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 180},
+      "text": "A playful scene unfolds as a monkey with auburn fur cavorts amidst a trio of ducks on the bank of a tranquil pond. The setting sun bathes the area in a soft, golden glow, casting elongated shadows on the ground. Each duck, with its glossy feathers reflecting the light, pecks at the grass while the monkey's agile form is silhouetted against the amber sky.",
+      "token_groups": [["playful", "scene"], ["monkey"], ["auburn", "fur"], ["trio", "ducks"], ["bank"], ["tranquil", "pond"], ["setting", "sun"], ["soft", "golden", "glow"], ["elongated", "shadows"], ["ground"], ["duck"], ["glossy", "feathers"], ["grass"], ["agile", "form"], ["amber", "sky"]]
+    },
+    {
+      "id": "271",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 191},
+      "text": "In a room bathed in the warm glow of the late afternoon sun, a single large golden camera sits prominently on a desk. This camera, with its polished metallic finish, outshines and is notably bigger than the two smaller silver monitors positioned on either side of it. The edges of the monitors are reflecting the soft light, creating a contrast with the camera's shining surface.",
+      "token_groups": [["room"], ["warm", "glow"], ["late afternoon", "sun"], ["single", "large", "golden", "camera"], ["desk"], ["polished", "metallic", "finish"], ["two", "smaller", "silver", "monitors"], ["edges"], ["soft", "light"], ["contrast"], ["shining", "surface"]]
+    },
+    {
+      "id": "36",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 229},
+      "text": "An elegant pair of glasses with a unique, gold hexagonal frame laying on a smooth, dark wooden surface. The thin metal glints in the ambient light, highlighting the craftsmanship of the frame. The clear lenses reflect a faint image of the room's ceiling lights. To the side of the glasses, a leather-bound book is partially open, its pages untouched.",
+      "token_groups": [["elegant", "pair", "glasses"], ["unique", "gold", "hexagonal", "frame"], ["smooth", "dark", "wooden", "surface"], ["thin", "metal"], ["ambient", "light"], ["craftsmanship", "frame"], ["clear", "lenses"], ["faint", "image"], ["room's", "ceiling lights"], ["glasses"], ["leather-bound", "book"], ["pages"]]
+    },
+    {
+      "id": "69",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 265},
+      "text": "A group of five unique fish with deep blue, almost iridescent bodies, glide gracefully just above the sandy seabed. These aquatic creatures resemble delicate sea bubbles, with their round and translucent appearances. The surrounding waters are a calm shade of blue, casting a serene light on the ocean floor where patches of coral and seashells can be glimpsed.",
+      "token_groups": [["group", "five", "unique", "fish"], ["deep blue", "iridescent", "bodies"], ["sandy", "seabed"], ["aquatic", "creatures"], ["delicate", "sea bubbles"], ["round", "translucent", "appearances"], ["surrounding", "waters"], ["calm", "shade"], ["serene", "light"], ["ocean", "floor"], ["patches", "coral"], ["seashells"]]
+    },
+    {
+      "id": "81",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 279},
+      "text": "In a brightly-lit laundry room, a pair of ripe yellow bananas rest nonchalantly against the sleek surface of a silver washing machine. The spacious room is adorned with colorful splashes of paint on the walls, creating a lively and playful atmosphere. Sunlight streams through a nearby window, enhancing the vibrancy of the space and casting soft shadows around the cheerful fruits.",
+      "token_groups": [["brightly-lit", "laundry room"], ["pair", "ripe", "yellow", "bananas"], ["sleek", "surface"], ["silver", "washing machine"], ["spacious", "room"], ["colorful", "splashes"], ["paint"], ["walls"], ["lively", "playful", "atmosphere"], ["Sunlight"], ["nearby", "window"], ["soft", "shadows"], ["cheerful", "fruits"]]
+    },
+    {
+      "id": "COCOval2014000000041572",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 302},
+      "text": "A vintage black and white photograph captures a tense moment on a baseball field. In the foreground, a batter stands ready at home plate, his posture poised for the incoming pitch. On the mound, the pitcher is caught mid-windup, the baseball clutched tightly in his hand, with the rest of the players positioned strategically around the diamond.",
+      "token_groups": [["vintage", "black and white", "photograph"], ["tense", "moment"], ["baseball", "field"], ["foreground"], ["batter"], ["home", "plate"], ["incoming", "pitch"], ["mound"], ["pitcher"], ["baseball"], ["hand"], ["rest", "players"], ["diamond"]]
+    },
+    {
+      "id": "COCOval2014000000206496",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 334},
+      "text": "A group of tourists is seated atop a large elephant, which is part of a caravan of elephants walking in a line. Each elephant carries passengers securely fastened in a howdah, and they are led by guides walking alongside them. The procession of elephants moves through a natural trail surrounded by dense foliage.",
+      "token_groups": [["group", "tourists"], ["large", "elephant"], ["caravan", "elephants"], ["line"], ["elephant"], ["passengers"], ["howdah"], ["guides"], ["procession", "elephants"], ["natural", "trail"], ["dense", "foliage"]]
+    },
+    {
+      "id": "COCOval2014000000319830",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 354},
+      "text": "An individual stands at the water's edge, a fishing rod in hand, poised and focused on the task at hand. The bank is lined with reeds and rocks, providing a natural habitat for the fish. In the distance, the gentle flow of the water creates a serene backdrop for this tranquil fishing scene.",
+      "token_groups": [["individual"], ["water's", "edge"], ["fishing", "rod"], ["hand"], ["task"], ["bank"], ["reeds"], ["rocks"], ["natural", "habitat"], ["fish"], ["gentle", "flow"], ["water"], ["serene", "backdrop"], ["tranquil", "fishing scene"]]
+    },
+    {
+      "id": "COCOval2014000000424349",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 376},
+      "text": "A chef dressed in a white apron and a tall chef's hat is sliding a freshly topped pizza into a large industrial oven. The professional kitchen is equipped with stainless steel countertops and a variety of cooking utensils hanging from a rack above. The warm glow from the oven illuminates the chef's focused expression as they carefully handle the pizza peel.",
+      "token_groups": [["chef"], ["white", "apron"], ["tall", "chef's hat"], ["freshly topped", "pizza"], ["large", "industrial", "oven"], ["professional", "kitchen"], ["stainless steel", "countertops"], ["variety", "cooking utensils"], ["rack"], ["warm", "glow"], ["oven"], ["focused", "expression"], ["pizza", "peel"]]
+    },
+    {
+      "id": "countbench25",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 417},
+      "text": "A detailed analysis on the future of Liverpool's striker line-up, contemplating the value and potential each player brings to the team. The focus is on the eight forwards currently with the club, assessing their skills and considering whether they should be retained or sold, especially with the imminent signing of Christian Benteke. Charts and statistics accompany the evaluation, providing a comprehensive overview of the players' performances to inform the decision-making process.",
+      "token_groups": [["detailed", "analysis"], ["Liverpool's", "striker line-up"], ["value"], ["potential"], ["player"], ["team"], ["eight", "forwards"], ["club"], ["skills"], ["imminent", "signing"], ["Christian Benteke"], ["Charts"], ["statistics"], ["comprehensive", "overview"], ["players'", "performances"], ["decision-making", "process"]]
+    },
+    {
+      "id": "diffusiondb19",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 450},
+      "text": "A surreal figure appears to be sculpted from intertwining tendrils of gray smoke and whirling flurries of snow, giving the impression of a man caught in a blizzard. In one hand, this ethereal being holds what looks to be a gateway to the cosmos, depicted in a photorealistic manner with vibrant nebulae and star clusters visible within its confines. The entire scene is a highly detailed octane render, showcasing sharp contrasts and the interplay of light and shadow that imbues the image with a sense of depth and complexity.",
+      "token_groups": [["surreal", "figure"], ["intertwining", "tendrils"], ["gray", "smoke"], ["whirling", "flurries"], ["snow"], ["man"], ["blizzard"], ["hand"], ["ethereal", "being"], ["gateway"], ["cosmos"], ["photorealistic", "manner"], ["vibrant", "nebulae"], ["star", "clusters"], ["entire", "scene"], ["highly detailed", "octane render"], ["sharp", "contrasts"], ["interplay", "light"], ["shadow"], ["image"], ["sense", "depth"], ["complexity"]]
+    },
+    {
+      "id": "diffusiondb28",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 460},
+      "text": "An intricate visual display combining the unique styles of Geert Goiris, Sally Mann, and Paolo Roversi, synthesizing into a singular piece of award-winning concept art entitled \"Portrait of Chaos.\" The artwork features a compelling blend of surreal landscapes, enigmatic portraits, and ethereal scenes, each contributing a distinct texture and emotion. The colors in the image are a juxtaposition of muted tones and stark contrasts, with an emphasis on the play of light and shadow.",
+      "token_groups": [["intricate", "visual display"], ["unique", "styles"], ["Geert Goiris"], ["Sally Mann"], ["Paolo Roversi"], ["singular", "piece"], ["award-winning", "concept art"], ["Portrait of Chaos"], ["artwork"], ["compelling", "blend"], ["surreal", "landscapes"], ["enigmatic", "portraits"], ["ethereal", "scenes"], ["distinct", "texture"], ["emotion"], ["colors"], ["image"], ["juxtaposition", "muted tones"], ["stark", "contrasts"], ["play", "light"], ["shadow"]]
+    },
+    {
+      "id": "drawtext30",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 503},
+      "text": "A close-up image depicting two hands against a muted background, with one hand delicately gripping a bright red heart and the other securely holding a jagged yellow lightning bolt. Above them, bold lettering in a strong, contrasting color proclaims 'love is power'. The text is stylized with an energetic font that echoes the dynamic essence of the symbols cradled in the hands.",
+      "token_groups": [["close-up", "image"], ["two", "hands"], ["muted", "background"], ["one", "hand"], ["bright", "red", "heart"], ["jagged", "yellow", "lightning bolt"], ["bold", "lettering"], ["strong", "contrasting", "color"], ["love is power"], ["text"], ["energetic", "font"], ["dynamic", "essence"], ["symbols"], ["hands"]]
+    },
+    {
+      "id": "localized10",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 521},
+      "text": "An intricately edited photograph captures a bustling road lined with an array of vehicles such as sleek cars, motorbikes, and bicycles. In the background, a tall concrete wall runs alongside the road, interrupted by a solitary lamppost that stands erect. Lush green trees can be seen peeking over the top of the wall, with bits of the sky and other structures subtly visible through the foliage. Various signs and billboards are also dotted along the periphery of the road, adding to the urban landscape of the scene.",
+      "token_groups": [["intricately edited", "photograph"], ["bustling", "road"], ["array", "vehicles"], ["sleek", "cars"], ["motorbikes"], ["bicycles"], ["background"], ["tall", "concrete", "wall"], ["road"], ["solitary", "lamppost"], ["Lush", "green", "trees"], ["top"], ["wall"], ["bits", "sky"], ["other", "structures"], ["foliage"], ["Various", "signs"], ["billboards"], ["periphery", "road"], ["urban", "landscape"], ["scene"]]
+    },
+    {
+      "id": "localized3",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 534},
+      "text": "In a grassy outdoor setting, several individuals are wearing protective helmets and standing near vivid blue and yellow inflatable pillars. In the foreground, there's a semblance of a game or event taking place amidst the greenery. Towards the back, multiple tents are set up alongside a tall bamboo structure, and colorful posters are visible, fluttering in the gentle breeze.",
+      "token_groups": [["grassy", "outdoor setting"], ["several", "individuals"], ["protective", "helmets"], ["vivid", "blue", "yellow", "inflatable pillars"], ["foreground"], ["game"], ["event"], ["greenery"], ["back"], ["multiple", "tents"], ["tall", "bamboo", "structure"], ["colorful", "posters"], ["gentle", "breeze"]]
+    },
+    {
+      "id": "midjourney37",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 572},
+      "text": "A sleek, white laboratory designed with a blend of Matt Mahurin's moody aesthetic and Tsutomu Nihei's architectural sensibilities creates a stark, futuristic scene. The room features angular, geometric furniture with surfaces that have a smooth, matte finish, reflecting the dim, ambient lighting. Along the walls, various high-tech equipment and monitors display cryptic data, casting soft blue glows that contribute to the laboratory's enigmatic atmosphere.",
+      "token_groups": [["sleek", "white", "laboratory"], ["blend"], ["Matt Mahurin's", "moody aesthetic"], ["Tsutomu Nihei's", "architectural sensibilities"], ["stark", "futuristic", "scene"], ["room"], ["angular", "geometric", "furniture"], ["smooth", "matte", "finish"], ["dim", "ambient", "lighting"], ["walls"], ["various", "high-tech", "equipment"], ["monitors"], ["cryptic", "data"], ["soft", "blue", "glows"], ["enigmatic", "atmosphere"]]
+    },
+    {
+      "id": "partiprompts112",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 597},
+      "text": "A man and a woman are standing in the bed of a vintage pickup truck, which is painted a faded shade of red. The truck's bed is scratched and worn, indicating its age and use. The man is wearing a denim jacket and the woman a green sweater, both are casually leaning against the cab of the truck. Behind them, the backdrop is a field of tall grass, hinting at a rural setting.",
+      "token_groups": [["man"], ["woman"], ["bed"], ["vintage", "pickup truck"], ["faded", "shade"], ["truck's", "bed"], ["age"], ["man"], ["denim", "jacket"], ["woman"], ["green", "sweater"], ["cab"], ["truck"], ["backdrop"], ["field", "tall", "grass"], ["rural", "setting"]]
+    },
+    {
+      "id": "partiprompts129",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 615},
+      "text": "A contented sloth, with a wide grin on its face, is decked out in an eclectic ensemble featuring a sleek black leather jacket and a brown cowboy hat atop its head. It's also sporting a traditional tartan kilt paired with a smart red bowtie around its neck. In one claw, the sloth firmly grips a wooden quarterstaff, while the other supports a large, thick book with a leather-bound cover.",
+      "token_groups": [["contented", "sloth"], ["wide", "grin"], ["face"], ["eclectic", "ensemble"], ["sleek", "black", "leather jacket"], ["brown", "cowboy hat"], ["head"], ["traditional", "tartan", "kilt"], ["smart", "red", "bowtie"], ["neck"], ["one", "claw"], ["sloth"], ["wooden", "quarterstaff"], ["large", "thick", "book"], ["leather-bound", "cover"]]
+    },
+    {
+      "id": "partiprompts167",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 657},
+      "text": "An abstract oil painting that depicts a chaotic blend of vibrant colors and swirling patterns, giving the impression of a vast, disorienting landscape. The canvas is filled with bold strokes of reds, blues, and yellows that seem to clash and compete for space, symbolizing the complexity and confusion of navigating through life. Amidst the turmoil, a small, indistinct figure appears to be wandering, searching for direction in the overwhelming expanse.",
+      "token_groups": [["abstract", "oil painting"], ["chaotic", "blend"], ["vibrant", "colors"], ["swirling", "patterns"], ["vast", "disorienting", "landscape"], ["canvas"], ["bold", "strokes"], ["reds"], ["blues"], ["yellows"], ["space"], ["complexity"], ["confusion"], ["life"], ["turmoil"], ["small", "indistinct", "figure"], ["direction"], ["overwhelming", "expanse"]]
+    },
+    {
+      "id": "partiprompts19",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 682},
+      "text": "Inside a temple, a unique wall painting captures the whimsical image of pandas engaged in a game of tennis, rendered in a style reminiscent of ancient Egyptian hieroglyphics. The pandas are depicted with exaggerated, playful expressions, using rackets that are stylistically simplified. The wall on which the painting is displayed has a textured, sandy hue, providing a stark contrast to the dark, bold lines of the painted figures.",
+      "token_groups": [["temple"], ["unique", "wall painting"], ["whimsical", "image"], ["pandas"], ["game", "tennis"], ["ancient", "Egyptian", "hieroglyphics"], ["pandas"], ["exaggerated", "playful", "expressions"], ["rackets"], ["wall"], ["painting"], ["textured", "sandy", "hue"], ["stark", "contrast"], ["dark", "bold", "lines"], ["painted", "figures"]]
+    },
+    {
+      "id": "partiprompts216",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 712},
+      "text": "A vibrant underwater scene where a yellow dump truck, brimming with black and white soccer balls, is whimsically placed among the colorful coral reef. The truck appears to be 'scuba diving' in the clear blue waters, surrounded by schools of tropical fish and intricate sea life. The coral formations exhibit a multitude of hues, from bright pinks to deep purples, creating a playful contrast with the artificiality of the submerged vehicle.",
+      "token_groups": [["vibrant", "underwater scene"], ["yellow", "dump truck"], ["black", "white", "soccer balls"], ["colorful", "coral reef"], ["truck"], ["clear", "blue", "waters"], ["schools", "tropical fish"], ["intricate", "sea life"], ["coral", "formations"], ["multitude", "hues"], ["bright", "pinks"], ["deep", "purples"], ["playful", "contrast"], ["submerged", "vehicle"]]
+    },
+    {
+      "id": "partiprompts244",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 743},
+      "text": "a spacious room featuring a deep blue wall that serves as the backdrop for an expansive framed watercolor painting. The artwork depicts a serene mountain landscape with subtle hues of green and blue, suggesting a peaceful natural setting. Below the painting, a small wooden table holds a decorative vase with dried flowers, complementing the room's aesthetic.",
+      "token_groups": [["spacious", "room"], ["deep", "blue", "wall"], ["backdrop"], ["expansive", "framed", "watercolor painting"], ["artwork"], ["serene", "mountain landscape"], ["subtle", "hues"], ["peaceful", "natural setting"], ["painting"], ["small", "wooden", "table"], ["decorative", "vase"], ["dried", "flowers"], ["room's", "aesthetic"]]
+    },
+    {
+      "id": "partiprompts260",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 761},
+      "text": "three violins with a glossy finish and delicate strings lying side by side on a polished hardwood floor. the instruments, each with a rich brown color and unique wood grain patterns, are positioned near a black music stand. natural light from a nearby window casts soft shadows around the violins, highlighting their elegant curves.",
+      "token_groups": [["three", "violins"], ["glossy", "finish"], ["delicate", "strings"], ["polished", "hardwood", "floor"], ["instruments"], ["rich", "brown", "color"], ["unique", "wood grain patterns"], ["black", "music stand"], ["natural", "light"], ["nearby", "window"], ["soft", "shadows"], ["violins"], ["elegant", "curves"]]
+    },
+    {
+      "id": "partiprompts284",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 787},
+      "text": "Three robots of varying hues are positioned in a row, each with a distinct and sleek design. The white robot on the left boasts a glossy finish and rounded edges, while the central red robot has a more angular form with matte surfaces. To the right, the black robot stands with a metallic sheen, its articulated joints suggesting advanced mobility. They are all placed on a smooth, gray concrete floor, and behind them is a plain wall with a few cables hanging neatly arranged.",
+      "token_groups": [["Three", "robots"], ["varying", "hues"], ["row"], ["distinct", "sleek", "design"], ["white", "robot"], ["left"], ["glossy", "finish"], ["rounded", "edges"], ["central", "red", "robot"], ["angular", "form"], ["matte", "surfaces"], ["right"], ["black", "robot"], ["metallic", "sheen"], ["articulated", "joints"], ["advanced", "mobility"], ["smooth", "gray", "concrete floor"], ["plain", "wall"], ["few", "cables"]]
+    },
+    {
+      "id": "partiprompts312",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 819},
+      "text": "a vibrant apple tree with a multitude of shiny red apples nestled among lush green leaves. the tree's branches are spread wide, with the sunlight filtering through the foliage and casting dappled shadows on the ground below. some apples hang low enough to be within arm's reach, while others are perched higher up, peeking out from the leafy canopy.",
+      "token_groups": [["vibrant", "apple tree"], ["multitude", "shiny", "red", "apples"], ["lush", "green", "leaves"], ["tree's", "branches"], ["sunlight"], ["foliage"], ["dappled", "shadows"], ["ground"], ["apples"], ["arm's", "reach"], ["leafy", "canopy"]]
+    },
+    {
+      "id": "partiprompts44",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 844},
+      "text": "A ceramic plate filled with fluffy white rice, crowned with a colorful medley of sautéed vegetables including bright green broccoli, red bell peppers, and golden corn kernels. The plate is set upon a dark wooden dining table, contrasting with the vibrant hues of the food. Beside the plate, there's a set of silverware neatly placed on a navy blue napkin.",
+      "token_groups": [["ceramic", "plate"], ["fluffy", "white", "rice"], ["colorful", "medley"], ["sautéed", "vegetables"], ["bright", "green", "broccoli"], ["red", "bell peppers"], ["golden", "corn kernels"], ["plate"], ["dark", "wooden", "dining table"], ["vibrant", "hues"], ["food"], ["plate"], ["set", "silverware"], ["navy", "blue", "napkin"]]
+    },
+    {
+      "id": "partiprompts67",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 869},
+      "text": "A minimalist vector art logo, where the letters P, A, and X are creatively arranged to form the simple outline of an elephant facing left. The elephant silhouette is depicted in a vibrant orange hue against a clean, white background. The design is sleek and modern, with the negative space around the letters contributing to the overall elephant shape.",
+      "token_groups": [["minimalist", "vector art logo"], ["letters P, A, and X"], ["simple", "outline"], ["elephant"], ["left"], ["elephant", "silhouette"], ["vibrant", "orange", "hue"], ["clean", "white", "background"], ["design"], ["negative", "space"], ["letters"], ["overall", "elephant shape"]]
+    },
+    {
+      "id": "partiprompts96",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 901},
+      "text": "A large Saint Bernard dog with a reddish-brown and white coat stands on its hind legs, its front paws reaching up into the air. Seated on the dog's broad shoulders is a young girl with curly hair, wearing a pink dress and a wide smile. The scene takes place in a spacious backyard, where a wooden fence can be seen in the background, partially covered by climbing ivy.",
+      "token_groups": [["large", "Saint Bernard dog"], ["reddish-brown", "white", "coat"], ["hind", "legs"], ["front", "paws"], ["air"], ["dog's", "broad", "shoulders"], ["young", "girl"], ["curly", "hair"], ["pink", "dress"], ["wide", "smile"], ["scene"], ["spacious", "backyard"], ["wooden", "fence"], ["background"], ["climbing", "ivy"]]
+    },
+    {
+      "id": "posescript3",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 928},
+      "text": "A figure is captured mid-motion, their left foot firmly planted on the gray asphalt, displaying a well-worn sneaker. Their right leg is extended forward with precision, the muscles taut and the silhouette of the leg cuts a straight line through the air. Both arms are angled, elbows bent in an almost geometric formation, with one arm stacked neatly over the other in front of the chest, hinting at a martial arts stance or a dancer's poise.",
+      "token_groups": [["figure"], ["left", "foot"], ["gray", "asphalt"], ["well-worn", "sneaker"], ["right", "leg"], ["muscles"], ["silhouette", "leg"], ["straight", "line"], ["air"], ["Both", "arms"], ["elbows"], ["geometric", "formation"], ["one", "arm"], ["other"], ["front", "chest"], ["martial arts", "stance"], ["dancer's", "poise"]]
+    },
+    {
+      "id": "stanford13",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 950},
+      "text": "A majestic bird of prey with white breast and belly contrasted by brown wings is perched confidently on the sturdy branch of a leafy green tree. Its sharp gaze, highlighted by a striking yellow eye, reveals a sense of purpose as it holds a shimmering silver fish with dark spots in its firm beak. The tree, bathed in sunlight, provides a natural backdrop, accentuating the textures of the bird's feathers and the subtle sheen of the fish's scales.",
+      "token_groups": [["majestic", "bird of prey"], ["white", "breast"], ["belly"], ["brown", "wings"], ["sturdy", "branch"], ["leafy", "green", "tree"], ["sharp", "gaze"], ["striking", "yellow", "eye"], ["sense", "purpose"], ["shimmering", "silver", "fish"], ["dark", "spots"], ["firm", "beak"], ["tree"], ["sunlight"], ["natural", "backdrop"], ["bird's", "feathers"], ["subtle", "sheen"], ["fish's", "scales"]]
+    },
+    {
+      "id": "stanford3",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 968},
+      "text": "A bundled-up individual trekking through freshly fallen snow, wearing a thick black jacket, fitted blue jeans, and sturdy boots designed for winter weather. This person has their head covered with a warm hat and is carefully navigating in front of a muted-color building that shows the subtle signs of weathering from the cold season. Nearby, a solitary parking meter stands encased in a layer of snow, its coin slot obscured by the icy accumulation.",
+      "token_groups": [["bundled-up", "individual"], ["freshly fallen", "snow"], ["thick", "black", "jacket"], ["fitted", "blue", "jeans"], ["sturdy", "boots"], ["winter", "weather"], ["person"], ["head"], ["warm", "hat"], ["muted-color", "building"], ["subtle", "signs"], ["cold", "season"], ["solitary", "parking meter"], ["layer", "snow"], ["coin", "slot"], ["icy", "accumulation"]]
+    },
+    {
+      "id": "vrd21",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 999},
+      "text": "A bright red umbrella hovers protectively above a pair of sleek black-framed glasses which rest on a gloss-finished wooden table. Beneath the umbrella, the glasses are shielded from the ambient light. A verdant green plant with lush leaves springs from within a terracotta pot, which sits to the right of the glasses, adding a touch of nature to the composition. To the left of the scene, a person clad in a striped shirt stands shoulder-to-shoulder with another individual, engrossed in cheerful conversation. In the background, a leafy tree gracefully arches over the umbrella, casting a softened shadow over the entire tranquil setting.",
+      "token_groups": [["bright", "red", "umbrella"], ["pair", "sleek", "black-framed", "glasses"], ["gloss-finished", "wooden", "table"], ["umbrella"], ["glasses"], ["ambient", "light"], ["verdant", "green", "plant"], ["lush", "leaves"], ["terracotta", "pot"], ["glasses"], ["touch", "nature"], ["composition"], ["left", "scene"], ["person"], ["striped", "shirt"], ["another", "individual"], ["cheerful", "conversation"], ["background"], ["leafy", "tree"], ["umbrella"], ["softened", "shadow"], ["entire", "tranquil", "setting"]]
+    },
+    {
+      "id": "vrd33",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 1012},
+      "text": "A city scene where a yellow school bus stands on an asphalt road, its large black wheels pressing against the firm surface. The road stretches underneath the bus and continues beyond the frame. Behind the stationary bus, the shadowy appearance of a white van can be glimpsed, poised as though in a momentary pause. Rising above the scene, the outlines of buildings stand, adding depth and an urban backdrop to the moment captured. The repetition of the van and building behind the bus indicates perhaps a slight congestion, common in city traffic scenarios.",
+      "token_groups": [["city", "scene"], ["yellow", "school bus"], ["asphalt", "road"], ["large", "black", "wheels"], ["firm", "surface"], ["road"], ["bus"], ["frame"], ["stationary", "bus"], ["shadowy", "appearance"], ["white", "van"], ["momentary", "pause"], ["scene"], ["outlines", "buildings"], ["urban", "backdrop"], ["moment"], ["repetition", "van"], ["building"], ["bus"], ["slight", "congestion"], ["city", "traffic scenarios"]]
+    },
+    {
+      "id": "whoops32",
+      "category": "dpg",
+      "meta": {"kind": "dpg", "source_index": 1051},
+      "text": "A single silver coin glistens as it miraculously floats on the surface of a clear, blue body of water. Sunlight reflects off the coin's smooth, metallic texture, creating a shimmering effect on the surrounding water. Nearby, the gentle ripples in the water create a subtle movement that contrasts with the stillness of the coin.",
+      "token_groups": [["single", "silver", "coin"], ["surface"], ["clear", "blue", "body of water"], ["Sunlight"], ["coin's", "smooth", "metallic", "texture"], ["shimmering", "effect"], ["surrounding", "water"], ["gentle", "ripples"], ["water"], ["subtle", "movement"], ["stillness", "coin"]]
+    }
+  ]
+}

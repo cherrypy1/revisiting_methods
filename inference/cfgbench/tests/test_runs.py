@@ -4,14 +4,22 @@ from pathlib import Path
 from unittest.mock import patch
 
 from cfgbench.benchmarks.base import PromptSpec
+from cfgbench.config import load_method_params
 from cfgbench.core.layout import CampaignPaths, ItemRef, build_sidecar, write_json_atomic
 from cfgbench.core.shard import Shard
-from cfgbench.runs import MODEL_ID, RunRequest, _generation_shards, _validation_shards, resolve
+from cfgbench.runs import (
+    MODEL_ID,
+    RunRequest,
+    _generation_shards,
+    _validation_shards,
+    resolve,
+    submit_stage,
+)
 
 
 PNG = bytes.fromhex(
     "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489"
-    "0000000d4944415408d763f8ffff3f0005fe02fea73581780000000049454e44ae426082"
+    "0000000d49444154789c63f8ffffff7f0009fb03fd2a86e38a0000000049454e44ae426082"
 )
 
 
@@ -21,6 +29,15 @@ class Bench:
             PromptSpec("0", "a cat", "object"),
             PromptSpec("1", "a sign", "text"),
             PromptSpec("2", "a fact", "reasoning"),
+        ]
+
+
+class DuplicateBench:
+    def prompts(self):
+        return [
+            PromptSpec("1", "first", "object"),
+            PromptSpec("1", "second", "text"),
+            PromptSpec("2", "third", "reasoning"),
         ]
 
 
@@ -38,6 +55,34 @@ class RunTests(unittest.TestCase):
             _, same, _ = resolve(RunRequest("flux2_klein_base", "cfg", "off", "oneig", seed=0))
             _, changed, _ = resolve(RunRequest("flux2_klein_base", "cfg", "off", "oneig", seed=1))
         self.assertEqual(first, same)
+        self.assertNotEqual(first, changed)
+
+    def test_fingerprint_changes_with_prompt_ids(self):
+        config = Path(__file__).parents[2] / "configs" / "flux2_klein_base" / "cfg.yaml"
+        with patch("cfgbench.runs.get_benchmark", return_value=Bench()), patch(
+            "cfgbench.runs.method_config_path", return_value=config
+        ), patch(
+            "cfgbench.runs.load_method_params",
+            return_value={"num_inference_steps": 30},
+        ):
+            _, first, _ = resolve(
+                RunRequest(
+                    "flux2_klein_base",
+                    "cfg",
+                    "off",
+                    "oneig",
+                    prompt_ids=("object/0",),
+                )
+            )
+            _, changed, _ = resolve(
+                RunRequest(
+                    "flux2_klein_base",
+                    "cfg",
+                    "off",
+                    "oneig",
+                    prompt_ids=("text/1",),
+                )
+            )
         self.assertNotEqual(first, changed)
 
     def test_random_prompt_limit_is_reproducible(self):
@@ -61,6 +106,98 @@ class RunTests(unittest.TestCase):
     def test_prompt_limit_must_be_positive(self):
         with self.assertRaisesRegex(ValueError, "limit must be positive"):
             resolve(RunRequest("flux2_klein_base", "cfg", "latent", "oneig", limit=0))
+
+    def test_prompt_ids_preserve_order_and_require_category_when_ambiguous(self):
+        config = Path(__file__).parents[2] / "configs" / "flux2_klein_base" / "cfg.yaml"
+        with patch("cfgbench.runs.get_benchmark", return_value=DuplicateBench()), patch(
+            "cfgbench.runs.method_config_path", return_value=config
+        ), patch(
+            "cfgbench.runs.load_method_params",
+            return_value={"num_inference_steps": 30},
+        ):
+            _, _, prompts = resolve(
+                RunRequest(
+                    "flux2_klein_base",
+                    "cfg",
+                    "latent",
+                    "oneig",
+                    prompt_ids=("reasoning/2", "object/1"),
+                )
+            )
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                resolve(
+                    RunRequest(
+                        "flux2_klein_base",
+                        "cfg",
+                        "latent",
+                        "oneig",
+                        prompt_ids=("1",),
+                    )
+                )
+            with self.assertRaisesRegex(ValueError, "was not found"):
+                resolve(
+                    RunRequest(
+                        "flux2_klein_base",
+                        "cfg",
+                        "latent",
+                        "oneig",
+                        prompt_ids=("object/9",),
+                    )
+                )
+        self.assertEqual(
+            [(prompt.category, prompt.id) for prompt in prompts],
+            [("reasoning", "2"), ("object", "1")],
+        )
+
+    def test_hybrid_alias_keeps_apg_as_pipeline_method(self):
+        config = (
+            Path(__file__).parents[2]
+            / "configs"
+            / "flux2_klein_base"
+            / "apg_adaptive_pcgrad.yaml"
+        )
+        with patch("cfgbench.runs.get_benchmark", return_value=Bench()), patch(
+            "cfgbench.runs.method_config_path", return_value=config
+        ), patch(
+            "cfgbench.runs.load_method_params",
+            return_value={"method": "apg", "attention_objective": "adaptive_pcgrad"},
+        ):
+            data, _, _ = resolve(
+                RunRequest(
+                    "flux2_klein_base",
+                    "apg_adaptive_pcgrad",
+                    "latent",
+                    "oneig",
+                )
+            )
+        params = data["method_config"]["generation_params"]
+        self.assertEqual(params["method"], "apg")
+        self.assertEqual(params["attention_objective"], "adaptive_pcgrad")
+
+    def test_hybrid_alias_requires_shared_latent_mode(self):
+        with self.assertRaisesRegex(ValueError, "require attend=latent"):
+            resolve(
+                RunRequest(
+                    "flux2_klein_base",
+                    "apg_joint_c025",
+                    "positive",
+                    "geneval",
+                )
+            )
+
+    def test_joint_alias_weights(self):
+        root = Path(__file__).parents[2] / "configs" / "flux2_klein_base"
+        values = {}
+        for name in ("apg_joint_c025", "apg_joint_c050", "apg_joint_c100"):
+            values[name] = load_method_params(root / f"{name}.yaml")["conform_weight"]
+        self.assertEqual(
+            values,
+            {
+                "apg_joint_c025": 0.25,
+                "apg_joint_c050": 0.5,
+                "apg_joint_c100": 1.0,
+            },
+        )
 
     def test_fingerprint_contains_model_and_subjects(self):
         config = Path(__file__).parents[2] / "configs" / "flux2_klein_base" / "cfg.yaml"
@@ -120,6 +257,23 @@ class RunTests(unittest.TestCase):
             self.assertEqual(len(shards), 1)
             self.assertIsNone(shards[0].category)
             self.assertEqual(shards[0].item_ids, [ref.item_id for ref in refs])
+
+    def test_submit_stage_forwards_walltime(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths, data, refs = self.make_run(Path(tmp))
+            with patch("cfgbench.runs.active_jobs", return_value=[]), patch(
+                "cfgbench.runs.submit", return_value="42"
+            ) as submit:
+                jobs = submit_stage(
+                    paths,
+                    data,
+                    refs,
+                    "generate",
+                    shard_size=5,
+                    walltime="2:00:00",
+                )
+        self.assertEqual(jobs[0]["job_id"], "42")
+        self.assertEqual(submit.call_args.kwargs["walltime"], "2:00:00")
 
     def test_validation_requires_complete_generation(self):
         with tempfile.TemporaryDirectory() as tmp:

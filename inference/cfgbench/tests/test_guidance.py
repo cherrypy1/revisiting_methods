@@ -81,6 +81,7 @@ class GuidanceTests(unittest.TestCase):
         projected = tcfg.project(positive, negative, rank=1)
         self.assertEqual(projected.shape, negative.shape)
 
+        metadata = {}
         velocity, momentum = apg.velocity(
             torch.tensor([[[3.0, 2.0]]]),
             torch.tensor([[[1.0, 2.0]]]),
@@ -88,9 +89,25 @@ class GuidanceTests(unittest.TestCase):
             negative,
             torch.tensor(0.5),
             4,
+            metadata=metadata,
         )
         self.assertEqual(velocity.shape, positive.shape)
         self.assertEqual(momentum.shape, positive.shape)
+        self.assertIn("raw_update_norm", metadata)
+        self.assertIn("projected_update_norm", metadata)
+
+    def test_zero_shared_delta_matches_apg_off(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("torch is not installed")
+
+        latent = torch.tensor([[[1.0, 2.0]]])
+        zero = torch.zeros_like(latent)
+        shared = role_latents(latent, zero, "latent")
+        baseline = role_latents(latent, zero, "off")
+        self.assertTrue(torch.equal(shared["positive"], baseline["positive"]))
+        self.assertTrue(torch.equal(shared["negative"], baseline["negative"]))
 
 
 if __name__ == "__main__":

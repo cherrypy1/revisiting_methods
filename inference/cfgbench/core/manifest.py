@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import random
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable
 
 from ..config import CampaignSpec, method_config_path
@@ -46,9 +46,15 @@ def _subsample(prompts: list, n, seed: int) -> list:
 class ManifestItem:
     ref: ItemRef
     text: str
+    meta: dict = field(default_factory=dict)
 
     def to_json(self) -> dict:
-        return {"item_id": self.ref.item_id, **self.ref.__dict__, "text": self.text}
+        return {
+            "item_id": self.ref.item_id,
+            **self.ref.__dict__,
+            "text": self.text,
+            "meta": self.meta,
+        }
 
 
 def expand(spec: CampaignSpec, prompts_for: PromptProvider,

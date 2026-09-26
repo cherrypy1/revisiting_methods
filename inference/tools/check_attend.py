@@ -83,6 +83,22 @@ def main():
 
     check("spaCy en_core_web_sm", spacy_model)
 
+    def conform_groups():
+        import spacy
+
+        from pipelines.flux2_klein_base.conform import extract_semantic_groups
+
+        groups = extract_semantic_groups(
+            "a green dog and a white clock",
+            nlp=spacy.load("en_core_web_sm"),
+        )
+        values = [[member.text for member in group.members] for group in groups]
+        if values != [["green", "dog"], ["white", "clock"]]:
+            raise RuntimeError(f"unexpected semantic groups: {values}")
+        return values
+
+    check("CONFORM semantic groups", conform_groups)
+
     def model_cache():
         from huggingface_hub import snapshot_download
 
@@ -108,6 +124,52 @@ def main():
 
     check("Qwen chat template and offsets", tokenizer_offsets)
 
+    def manual_manifest_offsets(relative, expected):
+        from cfgbench.runs import _custom_prompts
+        from pipelines.flux2_klein_base.attend import prompt_tokens
+        from pipelines.flux2_klein_base.conform import (
+            manual_semantic_groups,
+            map_semantic_tokens,
+        )
+        from transformers import Qwen2TokenizerFast
+
+        tokenizer = Qwen2TokenizerFast.from_pretrained(
+            MODEL_ID,
+            subfolder="tokenizer",
+            local_files_only=True,
+        )
+        prompts = _custom_prompts(ROOT / relative)
+        if len(prompts) != expected:
+            raise RuntimeError(f"expected {expected} prompts, found {len(prompts)}")
+        mapped = 0
+        for prompt in prompts:
+            groups = manual_semantic_groups(
+                prompt.text, prompt.meta["token_groups"]
+            )
+            tokens = prompt_tokens(
+                tokenizer,
+                prompt.text,
+                [group.root for group in groups],
+            )
+            semantic = map_semantic_tokens(tokens, groups)
+            if not semantic.groups:
+                raise RuntimeError(f"no groups resolved for {prompt.id}")
+            mapped += sum(len(member) for group in semantic.groups for member in group)
+        return f"({len(prompts)} prompts, {mapped} mapped subtoken positions)"
+
+    check(
+        "manual CONFORM 50 groups and Qwen offsets",
+        lambda: manual_manifest_offsets(
+            "experiments/conform_manual50/prompts.json", 50
+        ),
+    )
+    check(
+        "manual DPG 40 groups and Qwen offsets",
+        lambda: manual_manifest_offsets(
+            "experiments/conform_dpg_manual40/prompts.json", 40
+        ),
+    )
+
     def attend_math():
         import torch
 
@@ -120,15 +182,39 @@ def main():
         return "CPU autograd primitives ready"
 
     check("A&E smoothing and loss", attend_math)
+
+    def conform_math():
+        import torch
+
+        from pipelines.flux2_klein_base.conform import info_nce, project_conflict
+
+        embeddings = torch.tensor(
+            [[1.0, 0.0], [1.0, 0.0], [0.0, 1.0], [0.0, 1.0]],
+            requires_grad=True,
+        )
+        loss, negatives, pairs = info_nce(
+            embeddings, torch.tensor([0, 0, 1, 1]), temperature=0.5
+        )
+        loss.backward()
+        projected = project_conflict(
+            torch.tensor([1.0, 0.0]), torch.tensor([-1.0, 1.0])
+        )
+        if negatives != 2 or pairs != 4 or embeddings.grad is None:
+            raise RuntimeError("invalid CONFORM loss output")
+        if float((projected * torch.tensor([1.0, 0.0])).sum()) < -1e-6:
+            raise RuntimeError("invalid PCGrad projection")
+        return "InfoNCE and PCGrad primitives ready"
+
+    check("CONFORM math", conform_math)
     check(
         "composable pipeline import",
         lambda: importlib.import_module("pipelines.flux2_klein_base.pipeline").__name__,
     )
 
     if failed:
-        print("\nA&E preflight failed: " + ", ".join(failed))
+        print("\nA&E/CONFORM preflight failed: " + ", ".join(failed))
         return 1
-    print("\nA&E preflight passed")
+    print("\nA&E/CONFORM preflight passed")
     return 0
 
 

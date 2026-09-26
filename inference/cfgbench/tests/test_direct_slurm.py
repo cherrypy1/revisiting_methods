@@ -26,6 +26,7 @@ class DirectSlurmTests(unittest.TestCase):
     def test_worker_command_uses_explicit_venv(self):
         command = worker_command(Path("/repo"), Path("/run/shard.json"), "eval", "geneval")
         self.assertIn("~/.venv_geneval_eval", command.replace(str(Path.home()), "~"))
+        self.assertIn("module load gnu14/14.1", command)
         self.assertIn("-m cfgbench worker --shard /run/shard.json", command)
 
     def test_submit_requests_one_v100(self):
@@ -45,6 +46,22 @@ class DirectSlurmTests(unittest.TestCase):
         self.assertEqual(job_id, "123")
         self.assertEqual(args[args.index("--gres") + 1], "gpu:v100:1")
         self.assertEqual(args[args.index("-t") + 1], "6:00:00")
+
+    def test_submit_forwards_walltime(self):
+        result = subprocess.CompletedProcess([], 0, "Submitted batch job 124\n", "")
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "cfgbench.core.direct_slurm._run", return_value=result
+        ) as run:
+            submit(
+                Path("/repo"),
+                Path("/run/shard.json"),
+                Path(tmp),
+                "gen",
+                "dpg",
+                walltime="2:00:00",
+            )
+        args = run.call_args.args[0]
+        self.assertEqual(args[args.index("-t") + 1], "2:00:00")
 
     def test_states_reads_user_queue_and_filters_jobs(self):
         result = subprocess.CompletedProcess(

@@ -2,7 +2,7 @@
 pipeline: pipelines.flux2_klein_base.apg
 generation_params:
   num_inference_steps: 30
-  guidance_scale: 12.0
+  guidance_scale: 10.0
   use_apg: true
   apg_eta: 0.0
   apg_step_radius: 0.0

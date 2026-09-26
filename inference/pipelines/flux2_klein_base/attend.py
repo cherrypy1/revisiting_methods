@@ -22,6 +22,7 @@ class PromptTokens:
     token_positions: list
     token_ids: list
     token_text: list
+    token_spans: list
     groups: list
 
     def metadata(self):
@@ -39,6 +40,17 @@ class PromptTokens:
         return out
 
 
+def parse_prompt(prompt, nlp=None):
+    if nlp is None:
+        import spacy
+
+        global NLP
+        if NLP is None:
+            NLP = spacy.load("en_core_web_sm")
+        nlp = NLP
+    return nlp(prompt)
+
+
 def extract_subjects(prompt, phrases=None, nlp=None):
     if phrases is not None:
         subjects = []
@@ -51,14 +63,7 @@ def extract_subjects(prompt, phrases=None, nlp=None):
             subjects.append(Subject(phrase, start, start + len(phrase)))
         return subjects
 
-    if nlp is None:
-        import spacy
-
-        global NLP
-        if NLP is None:
-            NLP = spacy.load("en_core_web_sm")
-        nlp = NLP
-    doc = nlp(prompt)
+    doc = parse_prompt(prompt, nlp)
     roots = []
     try:
         roots = [chunk.root for chunk in doc.noun_chunks]
@@ -120,7 +125,19 @@ def prompt_tokens(tokenizer, prompt, subjects, max_length=512):
             raise ValueError(f"subject {subject.text!r} was truncated or not tokenized")
         groups.append(group)
     token_text = tokenizer.convert_ids_to_tokens(kept_ids)
-    return PromptTokens(prompt, subjects, positions, kept_ids, token_text, groups)
+    token_spans = [
+        (max(0, start - prompt_start), min(len(prompt), end - prompt_start))
+        for start, end in kept_offsets
+    ]
+    return PromptTokens(
+        prompt,
+        subjects,
+        positions,
+        kept_ids,
+        token_text,
+        token_spans,
+        groups,
+    )
 
 
 def gaussian_smooth(maps, height, width, sigma=0.5):

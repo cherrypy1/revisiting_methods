@@ -21,8 +21,9 @@ def _register_defaults() -> None:
     from .dpg import DPGAdapter
     from .geneval import GenEvalAdapter
     from .oneig import OneIGAdapter
+    from .custom import CustomAdapter
 
-    for adapter in (GenEvalAdapter(), OneIGAdapter(), DPGAdapter()):
+    for adapter in (GenEvalAdapter(), OneIGAdapter(), DPGAdapter(), CustomAdapter()):
         register(adapter)
 
 

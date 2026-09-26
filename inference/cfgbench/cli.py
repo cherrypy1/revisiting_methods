@@ -60,9 +60,15 @@ def cmd_run(args) -> None:
             samples=args.samples,
             category=args.category,
             prompt_id=args.prompt_id,
+            prompt_ids=(
+                tuple(value.strip() for value in args.prompt_ids.split(","))
+                if args.prompt_ids
+                else None
+            ),
             limit=args.limit,
             sample_seed=args.sample_seed,
             subjects_path=args.subjects,
+            prompt_file=args.prompt_file,
         )
         paths, data, refs = create(request, args.output_root)
     if args.category:
@@ -80,6 +86,7 @@ def cmd_run(args) -> None:
         cpus=args.cpus,
         account=args.account,
         allow_partial=args.allow_partial,
+        walltime=args.walltime,
     )
     print(f"run: {paths.root}")
     if not submitted:
@@ -99,6 +106,8 @@ def cmd_cancel(args) -> None:
 
 
 def main(argv=None) -> None:
+    from .runs import ATTEND_MODES, BENCHMARKS, METHODS
+
     ap = argparse.ArgumentParser(prog="cfgbench")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -118,17 +127,19 @@ def main(argv=None) -> None:
     r = sub.add_parser("run", help="create or resume a fingerprinted run")
     r.add_argument("--run", dest="run_dir", help="existing fingerprinted run directory")
     r.add_argument("--model", choices=["flux2_klein_base"])
-    r.add_argument("--method", choices=["no_cfg", "cfg", "cfgpp", "cfg0s", "apg", "tcfg", "pag", "sag", "seg", "oseg"])
-    r.add_argument("--attend", choices=["off", "latent", "positive", "negative"])
-    r.add_argument("--benchmark", choices=["geneval", "oneig", "dpg"])
+    r.add_argument("--method", choices=METHODS)
+    r.add_argument("--attend", choices=ATTEND_MODES)
+    r.add_argument("--benchmark", choices=BENCHMARKS)
     r.add_argument("--stage", choices=["generate", "validate"], default="generate")
     r.add_argument("--category", choices=["object", "text", "reasoning"])
     r.add_argument("--prompt-id")
+    r.add_argument("--prompt-ids", help="comma-separated id or category/id values")
     r.add_argument("--limit", type=int, help="randomly select at most N prompts")
     r.add_argument("--sample-seed", type=int, default=0)
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--samples", type=int, default=1)
     r.add_argument("--subjects", help="YAML with category/prompt_id subject overrides")
+    r.add_argument("--prompt-file", help="JSON manifest for --benchmark custom")
     r.add_argument("--shard-size", type=int)
     r.add_argument(
         "--allow-partial",
@@ -140,6 +151,7 @@ def main(argv=None) -> None:
     r.add_argument("--gpu-type", default="v100")
     r.add_argument("--cpus", type=int, default=6)
     r.add_argument("--account", default="")
+    r.add_argument("--walltime", help="Slurm time limit, for example 2:00:00")
     r.set_defaults(func=cmd_run)
 
     c = sub.add_parser("cancel", help="cancel all active jobs of a run")

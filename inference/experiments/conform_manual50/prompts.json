@@ -1,0 +1,352 @@
+[
+  {
+    "id": "p001",
+    "category": "complex",
+    "meta": {"kind": "multi_object_attributes"},
+    "text": "A crimson fox stands beside a turquoise bicycle on a mossy clearing, while a brass lantern hangs from the bicycle handlebar.",
+    "token_groups": [["crimson", "fox"], ["turquoise", "bicycle"], ["mossy", "clearing"], ["brass", "lantern"]]
+  },
+  {
+    "id": "p002",
+    "category": "complex",
+    "meta": {"kind": "counting"},
+    "text": "Three orange kites float above a silver pond, and two green boots rest beneath a red picnic table.",
+    "token_groups": [["Three", "orange", "kites"], ["silver", "pond"], ["two", "green", "boots"], ["red", "picnic table"]]
+  },
+  {
+    "id": "p003",
+    "category": "complex",
+    "meta": {"kind": "spatial_relation"},
+    "text": "A violet umbrella is left of a yellow suitcase, while a black cat sits behind the suitcase and a white cup is in front of it.",
+    "token_groups": [["violet", "umbrella"], ["yellow", "suitcase"], ["black", "cat"], ["white", "cup"]]
+  },
+  {
+    "id": "p004",
+    "category": "complex",
+    "meta": {"kind": "spatial_relation"},
+    "text": "A cobalt teapot sits on the right side of a coral plate; a tiny green spoon lies between them.",
+    "token_groups": [["cobalt", "teapot"], ["coral", "plate"], ["tiny", "green", "spoon"]]
+  },
+  {
+    "id": "p005",
+    "category": "complex",
+    "meta": {"kind": "attribute_binding"},
+    "text": "A matte red cube touches a glossy blue sphere, yet a pale yellow cone remains farther away from both shapes.",
+    "token_groups": [["matte", "red", "cube"], ["glossy", "blue", "sphere"], ["pale", "yellow", "cone"]]
+  },
+  {
+    "id": "p006",
+    "category": "complex",
+    "meta": {"kind": "scene_composition"},
+    "text": "Inside a glass observatory, a tall bronze telescope points toward a distant snow-capped mountain, and a small orange flag marks the entrance.",
+    "token_groups": [["glass", "observatory"], ["tall", "bronze", "telescope"], ["distant", "snow-capped mountain"], ["small", "orange", "flag"]]
+  },
+  {
+    "id": "p007",
+    "category": "complex",
+    "meta": {"kind": "relation_and_count"},
+    "text": "A striped purple bus passes behind a white windmill while two brown dogs sit beside a blue mailbox.",
+    "token_groups": [["striped", "purple", "bus"], ["white", "windmill"], ["two", "brown", "dogs"], ["blue", "mailbox"]]
+  },
+  {
+    "id": "p008",
+    "category": "complex",
+    "meta": {"kind": "landscape_count"},
+    "text": "Beyond a narrow river, four golden trees surround a ruined stone tower, and a red canoe is tied to the near bank.",
+    "token_groups": [["narrow", "river"], ["four", "golden", "trees"], ["ruined", "stone", "tower"], ["red", "canoe"], ["near", "bank"]]
+  },
+  {
+    "id": "p009",
+    "category": "complex",
+    "meta": {"kind": "crowded_scene"},
+    "text": "At a crowded night market, a blue dragon sculpture stands between a red fruit cart and a green tea stall; three paper lanterns hang overhead.",
+    "token_groups": [["crowded", "night market"], ["blue", "dragon sculpture"], ["red", "fruit cart"], ["green", "tea stall"], ["three", "paper lanterns"]]
+  },
+  {
+    "id": "p010",
+    "category": "complex",
+    "meta": {"kind": "character_scene"},
+    "text": "A calm white-suited astronaut holds a copper compass, while a mechanical raven perches on a floating glass crate behind her.",
+    "token_groups": [["calm", "white-suited", "astronaut"], ["copper", "compass"], ["mechanical", "raven"], ["floating", "glass crate"]]
+  },
+  {
+    "id": "p011",
+    "category": "complex",
+    "meta": {"kind": "anime_character"},
+    "text": "A silver-haired anime heroine raises a luminous red sword beside a black wolf, under a violet moon crossed by thin clouds.",
+    "token_groups": [["silver-haired", "anime", "heroine"], ["luminous", "red", "sword"], ["black", "wolf"], ["violet", "moon"], ["thin", "clouds"]]
+  },
+  {
+    "id": "p012",
+    "category": "complex",
+    "meta": {"kind": "counting_and_binding"},
+    "text": "Four small red apples sit in a blue bowl beside three large yellow pears on a white cloth.",
+    "token_groups": [["Four", "small", "red", "apples"], ["blue", "bowl"], ["three", "large", "yellow", "pears"], ["white", "cloth"]]
+  },
+  {
+    "id": "p013",
+    "category": "complex",
+    "meta": {"kind": "depth_relation"},
+    "text": "A green bicycle is in front of a red barn, a black horse stands behind the barn, and a yellow wheelbarrow rests to the right.",
+    "token_groups": [["green", "bicycle"], ["red", "barn"], ["black", "horse"], ["yellow", "wheelbarrow"]]
+  },
+  {
+    "id": "p014",
+    "category": "complex",
+    "meta": {"kind": "attribute_binding"},
+    "text": "A rough orange shell lies beside a smooth purple stone and a faceted blue crystal on a dark wooden table.",
+    "token_groups": [["rough", "orange", "shell"], ["smooth", "purple", "stone"], ["faceted", "blue", "crystal"], ["dark", "wooden table"]]
+  },
+  {
+    "id": "p015",
+    "category": "complex",
+    "meta": {"kind": "detailed_still_life"},
+    "text": "A miniature red house stands on a green hill inside a glass dome, with a silver train circling the base and three white flags near the door.",
+    "token_groups": [["miniature", "red", "house"], ["green", "hill"], ["glass", "dome"], ["silver", "train"], ["three", "white", "flags"]]
+  },
+  {
+    "id": "p016",
+    "category": "medium",
+    "meta": {"kind": "text_rendering"},
+    "text": "A black enamel sign reads ORBIT in tall cream letters, with a copper border and a small green star below the word.",
+    "token_groups": [["black", "enamel sign"], ["ORBIT", "cream", "letters"], ["copper", "border"], ["small", "green", "star"]]
+  },
+  {
+    "id": "p017",
+    "category": "medium",
+    "meta": {"kind": "portrait"},
+    "text": "A young violinist in a teal jacket stands under warm studio light, holding a silver violin beside a wooden chair.",
+    "token_groups": [["young", "violinist"], ["teal", "jacket"], ["silver", "violin"], ["wooden", "chair"]]
+  },
+  {
+    "id": "p018",
+    "category": "medium",
+    "meta": {"kind": "landscape"},
+    "text": "A quiet alpine valley contains a turquoise lake, dark pine trees, and a tiny red cabin beneath snowy peaks.",
+    "token_groups": [["quiet", "alpine valley"], ["turquoise", "lake"], ["dark", "pine trees"], ["tiny", "red", "cabin"], ["snowy", "peaks"]]
+  },
+  {
+    "id": "p019",
+    "category": "medium",
+    "meta": {"kind": "anime"},
+    "text": "A cheerful anime fox spirit wears a blue kimono and carries a glowing paper fan in a lantern-lit garden.",
+    "token_groups": [["cheerful", "fox spirit"], ["blue", "kimono"], ["glowing", "paper fan"], ["lantern-lit", "garden"]]
+  },
+  {
+    "id": "p020",
+    "category": "medium",
+    "meta": {"kind": "interior"},
+    "text": "A walnut desk faces a round window; a cream notebook, a black fountain pen, and a brass lamp form a neat study corner.",
+    "token_groups": [["walnut", "desk"], ["round", "window"], ["cream", "notebook"], ["black", "fountain pen"], ["brass", "lamp"]]
+  },
+  {
+    "id": "p021",
+    "category": "medium",
+    "meta": {"kind": "counting"},
+    "text": "Two red umbrellas lean against a pale stone wall beside a blue bicycle with a woven basket.",
+    "token_groups": [["Two", "red", "umbrellas"], ["pale", "stone wall"], ["blue", "bicycle"], ["woven", "basket"]]
+  },
+  {
+    "id": "p022",
+    "category": "medium",
+    "meta": {"kind": "portrait"},
+    "text": "A thoughtful elderly painter with curly gray hair wears a mustard scarf and holds a narrow brush near a blank canvas.",
+    "token_groups": [["thoughtful", "elderly", "painter"], ["curly", "gray hair"], ["mustard", "scarf"], ["narrow", "brush"], ["blank", "canvas"]]
+  },
+  {
+    "id": "p023",
+    "category": "medium",
+    "meta": {"kind": "landscape"},
+    "text": "A lavender sunset glows above a calm sea where a small sailboat crosses silver reflections and distant cliffs fade into mist.",
+    "token_groups": [["lavender", "sunset"], ["calm", "sea"], ["small", "sailboat"], ["silver", "reflections"], ["distant", "cliffs"]]
+  },
+  {
+    "id": "p024",
+    "category": "medium",
+    "meta": {"kind": "text_rendering"},
+    "text": "A cafe chalkboard displays the word HELLO in white script, with a red cup, a yellow lemon, and blue stars around the border.",
+    "token_groups": [["cafe", "chalkboard"], ["HELLO", "white", "script"], ["red", "cup"], ["yellow", "lemon"], ["blue", "stars"]]
+  },
+  {
+    "id": "p025",
+    "category": "medium",
+    "meta": {"kind": "still_life"},
+    "text": "A polished green apple rests on a folded orange cloth beside a ceramic bowl filled with three purple plums.",
+    "token_groups": [["polished", "green", "apple"], ["folded", "orange", "cloth"], ["ceramic", "bowl"], ["three", "purple", "plums"]]
+  },
+  {
+    "id": "p026",
+    "category": "medium",
+    "meta": {"kind": "anime_action"},
+    "text": "A masked anime courier races through a rainy neon alley on a red scooter, with cyan signs reflected in puddles.",
+    "token_groups": [["masked", "anime courier"], ["rainy", "neon alley"], ["red", "scooter"], ["cyan", "signs"]]
+  },
+  {
+    "id": "p027",
+    "category": "medium",
+    "meta": {"kind": "architecture"},
+    "text": "A narrow library corridor has arched windows, dark oak shelves, and a single amber reading lamp over a blue chair.",
+    "token_groups": [["narrow", "library corridor"], ["arched", "windows"], ["dark", "oak shelves"], ["single", "amber", "reading lamp"], ["blue", "chair"]]
+  },
+  {
+    "id": "p028",
+    "category": "medium",
+    "meta": {"kind": "text_rendering"},
+    "text": "A cream poster announces MOON CLUB in thick navy letters and lists a silver date beneath a violet crescent.",
+    "token_groups": [["cream", "poster"], ["MOON CLUB", "navy", "letters"], ["silver", "date"], ["violet", "crescent"]]
+  },
+  {
+    "id": "p029",
+    "category": "medium",
+    "meta": {"kind": "portrait"},
+    "text": "A graceful dancer with warm brown skin and braided black hair balances in a scarlet costume beside a mirrored wall.",
+    "token_groups": [["graceful", "dancer"], ["warm", "brown skin"], ["braided", "black hair"], ["scarlet", "costume"], ["mirrored", "wall"]]
+  },
+  {
+    "id": "p030",
+    "category": "medium",
+    "meta": {"kind": "landscape"},
+    "text": "A mossy forest path curves toward a bright orange tent, crossing a narrow wooden bridge above a clear stream.",
+    "token_groups": [["mossy", "forest path"], ["bright", "orange", "tent"], ["narrow", "wooden bridge"], ["clear", "stream"]]
+  },
+  {
+    "id": "p031",
+    "category": "medium",
+    "meta": {"kind": "objects"},
+    "text": "A silver camera lies beside a red notebook on a woven blue blanket, with a small brass key near the corner.",
+    "token_groups": [["silver", "camera"], ["red", "notebook"], ["woven", "blue blanket"], ["small", "brass key"]]
+  },
+  {
+    "id": "p032",
+    "category": "medium",
+    "meta": {"kind": "anime_scene"},
+    "text": "A tiny robot gardener trims pink flowers beside a glass greenhouse while two yellow birds watch from a cedar fence.",
+    "token_groups": [["tiny", "robot gardener"], ["pink", "flowers"], ["glass", "greenhouse"], ["two", "yellow", "birds"], ["cedar", "fence"]]
+  },
+  {
+    "id": "p033",
+    "category": "medium",
+    "meta": {"kind": "text_rendering"},
+    "text": "A bakery window features the phrase FRESH BREAD in red block capitals above a green awning and a row of golden buns.",
+    "token_groups": [["bakery", "window"], ["FRESH BREAD", "red", "block capitals"], ["green", "awning"], ["golden", "buns"]]
+  },
+  {
+    "id": "p034",
+    "category": "medium",
+    "meta": {"kind": "portrait"},
+    "text": "A confident sailor with windblown auburn hair wears a navy coat and holds a weathered brass telescope on a wooden pier.",
+    "token_groups": [["confident", "sailor"], ["windblown", "auburn hair"], ["navy", "coat"], ["weathered", "brass telescope"], ["wooden", "pier"]]
+  },
+  {
+    "id": "p035",
+    "category": "medium",
+    "meta": {"kind": "landscape"},
+    "text": "A red canyon opens onto a blue river, with pale cliffs, hardy green shrubs, and a lone white horse near the water.",
+    "token_groups": [["red", "canyon"], ["blue", "river"], ["pale", "cliffs"], ["hardy", "green shrubs"], ["lone", "white horse"]]
+  },
+  {
+    "id": "p036",
+    "category": "medium",
+    "meta": {"kind": "still_life_count"},
+    "text": "A ceramic yellow vase holds three pink tulips beside a square turquoise book and a dark wooden bowl.",
+    "token_groups": [["ceramic", "yellow vase"], ["three", "pink", "tulips"], ["square", "turquoise book"], ["dark", "wooden bowl"]]
+  },
+  {
+    "id": "p037",
+    "category": "medium",
+    "meta": {"kind": "anime"},
+    "text": "A moonlit anime knight with a violet cape stands before a ruined gate, carrying a glowing blue sword and a small red shield.",
+    "token_groups": [["moonlit", "anime knight"], ["violet", "cape"], ["ruined", "gate"], ["glowing", "blue sword"], ["small", "red shield"]]
+  },
+  {
+    "id": "p038",
+    "category": "medium",
+    "meta": {"kind": "diagram_text"},
+    "text": "A transit map uses the title NORTH LINE in black capitals, with orange stations connected by a green route and a blue arrow.",
+    "token_groups": [["transit", "map"], ["NORTH LINE", "black", "capitals"], ["orange", "stations"], ["green", "route"], ["blue", "arrow"]]
+  },
+  {
+    "id": "p039",
+    "category": "medium",
+    "meta": {"kind": "portrait_weather"},
+    "text": "A young child in a yellow raincoat smiles beside a red bicycle, holding a transparent umbrella under gray clouds.",
+    "token_groups": [["young", "child"], ["yellow", "raincoat"], ["red", "bicycle"], ["transparent", "umbrella"], ["gray", "clouds"]]
+  },
+  {
+    "id": "p040",
+    "category": "medium",
+    "meta": {"kind": "interior_count"},
+    "text": "A sunlit kitchen combines white tiles, a cobalt refrigerator, a round wooden table, and three copper pans above the stove.",
+    "token_groups": [["sunlit", "kitchen"], ["white", "tiles"], ["cobalt", "refrigerator"], ["round", "wooden table"], ["three", "copper pans"]]
+  },
+  {
+    "id": "p041",
+    "category": "medium",
+    "meta": {"kind": "landscape_objects"},
+    "text": "A quiet beach holds a striped red kite, smooth gray stones, and a green bottle half-buried near the tide line.",
+    "token_groups": [["quiet", "beach"], ["striped", "red kite"], ["smooth", "gray stones"], ["green", "bottle"], ["tide", "line"]]
+  },
+  {
+    "id": "p042",
+    "category": "medium",
+    "meta": {"kind": "text_rendering"},
+    "text": "A theater marquee spells NOVA with warm bulbs, framed by a black facade and two gold stars.",
+    "token_groups": [["theater", "marquee"], ["NOVA", "warm", "bulbs"], ["black", "facade"], ["two", "gold", "stars"]]
+  },
+  {
+    "id": "p043",
+    "category": "medium",
+    "meta": {"kind": "objects"},
+    "text": "A blue ceramic mug sits on a rough oak shelf beside a folded white towel and a small orange radio.",
+    "token_groups": [["blue", "ceramic mug"], ["rough", "oak shelf"], ["folded", "white towel"], ["small", "orange radio"]]
+  },
+  {
+    "id": "p044",
+    "category": "medium",
+    "meta": {"kind": "anime"},
+    "text": "A playful anime cat wears a green scarf, balances a red apple on its head, and sits beside a yellow cushion.",
+    "token_groups": [["playful", "anime cat"], ["green", "scarf"], ["red", "apple"], ["yellow", "cushion"]]
+  },
+  {
+    "id": "p045",
+    "category": "medium",
+    "meta": {"kind": "portrait_science"},
+    "text": "A stern astronomer in a charcoal coat studies a bright brass astrolabe near a tall arched window.",
+    "token_groups": [["stern", "astronomer"], ["charcoal", "coat"], ["bright", "brass astrolabe"], ["tall", "arched window"]]
+  },
+  {
+    "id": "p046",
+    "category": "medium",
+    "meta": {"kind": "landscape_count"},
+    "text": "A golden wheat field surrounds a narrow blue pond, with two black crows on a weathered fence beneath a pale sky.",
+    "token_groups": [["golden", "wheat field"], ["narrow", "blue pond"], ["two", "black crows"], ["weathered", "fence"], ["pale", "sky"]]
+  },
+  {
+    "id": "p047",
+    "category": "medium",
+    "meta": {"kind": "architecture_relation"},
+    "text": "A small red tram passes a stone clocktower, while blue bicycles line a quiet cream-colored street.",
+    "token_groups": [["small", "red tram"], ["stone", "clocktower"], ["blue", "bicycles"], ["quiet", "cream-colored street"]]
+  },
+  {
+    "id": "p048",
+    "category": "medium",
+    "meta": {"kind": "detailed_object"},
+    "text": "A handmade wooden music box opens to reveal a silver dancer, a green velvet lining, and tiny brass gears.",
+    "token_groups": [["handmade", "wooden music box"], ["silver", "dancer"], ["green", "velvet lining"], ["tiny", "brass gears"]]
+  },
+  {
+    "id": "p049",
+    "category": "medium",
+    "meta": {"kind": "diagram_relation"},
+    "text": "A tabletop science display shows a red magnet above a blue compass, with three white arrows pointing toward a yellow target.",
+    "token_groups": [["tabletop", "science display"], ["red", "magnet"], ["blue", "compass"], ["three", "white arrows"], ["yellow", "target"]]
+  },
+  {
+    "id": "p050",
+    "category": "medium",
+    "meta": {"kind": "scene_count"},
+    "text": "A winter train platform has a violet suitcase beside a sleeping brown dog, a bright station clock, and two green signs pointing toward the exit.",
+    "token_groups": [["winter", "train platform"], ["violet", "suitcase"], ["sleeping", "brown dog"], ["bright", "station clock"], ["two", "green signs"]]
+  }
+]

@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .benchmarks.base import PromptSpec
 from .benchmarks.registry import get_benchmark
 from .config import REPO_ROOT, load_method_params, method_config_path
 from .core import manifest as M
@@ -15,9 +16,29 @@ from .core.layout import CampaignPaths, ItemRef, eval_done, gen_done, read_json,
 from .core.shard import Shard
 
 
-METHODS = ["no_cfg", "cfg", "cfgpp", "cfg0s", "apg", "tcfg", "pag", "sag", "seg", "oseg"]
+HYBRID_METHODS = [
+    "apg_adaptive_pcgrad",
+    "apg_adaptive_need",
+    "apg_adaptive_curriculum",
+    "apg_joint_c025",
+    "apg_joint_c050",
+    "apg_joint_c100",
+]
+METHODS = [
+    "no_cfg",
+    "cfg",
+    "cfgpp",
+    "cfg0s",
+    "apg",
+    "tcfg",
+    "pag",
+    "sag",
+    "seg",
+    "oseg",
+    *HYBRID_METHODS,
+]
 ATTEND_MODES = ["off", "latent", "positive", "negative"]
-BENCHMARKS = ["geneval", "oneig", "dpg"]
+BENCHMARKS = ["geneval", "oneig", "dpg", "custom"]
 SEG_CONFIG = "seg_sigma10"
 MODEL_ID = "black-forest-labs/FLUX.2-klein-base-4B"
 
@@ -32,9 +53,11 @@ class RunRequest:
     samples: int = 1
     category: str | None = None
     prompt_id: str | None = None
+    prompt_ids: tuple[str, ...] | None = None
     limit: int | None = None
     sample_seed: int = 0
     subjects_path: str | None = None
+    prompt_file: str | None = None
 
 
 def _json(value):
@@ -43,7 +66,12 @@ def _json(value):
 
 def _source_hash():
     root = REPO_ROOT / "pipelines" / "flux2_klein_base"
-    files = [root / "cfg.py", root / "pipeline.py", root / "attend.py"]
+    files = [
+        root / "cfg.py",
+        root / "pipeline.py",
+        root / "attend.py",
+        root / "conform.py",
+    ]
     files += sorted((root / "guidance").glob("*.py"))
     digest = hashlib.sha256()
     for path in files:
@@ -58,16 +86,103 @@ def _method_config(model, method):
     if path is None:
         raise FileNotFoundError(f"no config for {model}/{method}")
     params = load_method_params(path)
-    params["method"] = method
+    params.setdefault("method", method)
     return path, params
 
 
+def _custom_prompts(path):
+    path = Path(path).expanduser()
+    if not path.is_file():
+        raise FileNotFoundError(f"prompt manifest not found: {path}")
+    payload = json.loads(path.read_text())
+    if isinstance(payload, dict):
+        payload = payload.get("prompts")
+    if not isinstance(payload, list) or not payload:
+        raise ValueError("custom prompt manifest must contain a non-empty list")
+
+    prompts = []
+    used = set()
+    for row in payload:
+        if not isinstance(row, dict):
+            raise ValueError("each custom prompt must be an object")
+        prompt_id = row.get("id")
+        text = row.get("text")
+        category = row.get("category", "custom")
+        groups = row.get("token_groups", [])
+        if not isinstance(prompt_id, str) or not prompt_id:
+            raise ValueError("custom prompt id must be a non-empty string")
+        if prompt_id in used:
+            raise ValueError(f"duplicate custom prompt id: {prompt_id}")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"custom prompt {prompt_id!r} has no text")
+        if not isinstance(category, str) or not category:
+            raise ValueError(f"custom prompt {prompt_id!r} has no category")
+        if not isinstance(groups, list) or not groups:
+            raise ValueError(f"token_groups for {prompt_id!r} must be a list")
+        cursor = 0
+        for group in groups:
+            if not isinstance(group, list) or not group:
+                raise ValueError(f"empty token group in prompt {prompt_id!r}")
+            if not all(isinstance(member, str) and member for member in group):
+                raise ValueError(f"invalid token group in prompt {prompt_id!r}")
+            for member in group:
+                start = text.find(member, cursor)
+                if start < 0:
+                    raise ValueError(
+                        f"token phrase {member!r} is absent from prompt {prompt_id!r}"
+                    )
+                cursor = start + len(member)
+        used.add(prompt_id)
+        if row.get("meta") is not None and not isinstance(row["meta"], dict):
+            raise ValueError(f"meta for prompt {prompt_id!r} must be an object")
+        meta = dict(row.get("meta") or {})
+        meta["token_groups"] = groups
+        prompts.append(PromptSpec(prompt_id, text, category, meta))
+    return prompts
+
+
 def _prompts(request):
-    prompts = get_benchmark(request.benchmark).prompts()
+    if request.benchmark == "custom":
+        if not request.prompt_file:
+            raise ValueError("custom benchmark requires --prompt-file")
+        prompts = _custom_prompts(request.prompt_file)
+    else:
+        if request.prompt_file:
+            raise ValueError("--prompt-file is available only for --benchmark custom")
+        prompts = get_benchmark(request.benchmark).prompts()
     if request.category:
         prompts = [prompt for prompt in prompts if prompt.category == request.category]
     if request.prompt_id:
         prompts = [prompt for prompt in prompts if prompt.id == request.prompt_id]
+    if request.prompt_ids:
+        selected = []
+        used = set()
+        for value in request.prompt_ids:
+            value = value.strip()
+            if not value:
+                raise ValueError("prompt_ids must not contain empty values")
+            category, slash, prompt_id = value.partition("/")
+            if not slash:
+                prompt_id = category
+                matches = [prompt for prompt in prompts if prompt.id == prompt_id]
+            else:
+                matches = [
+                    prompt
+                    for prompt in prompts
+                    if prompt.category == category and prompt.id == prompt_id
+                ]
+            if not matches:
+                raise ValueError(f"prompt id {value!r} was not found")
+            if len(matches) > 1:
+                raise ValueError(
+                    f"prompt id {value!r} is ambiguous; use category/prompt_id"
+                )
+            key = (matches[0].category, matches[0].id)
+            if key in used:
+                raise ValueError(f"prompt id {value!r} is duplicated")
+            used.add(key)
+            selected.append(matches[0])
+        prompts = selected
     if not prompts:
         raise ValueError("the prompt selection is empty")
     if request.limit is not None and len(prompts) > request.limit:
@@ -102,6 +217,10 @@ def resolve(request):
         raise ValueError(f"unknown attend mode {request.attend!r}")
     if request.method == "no_cfg" and request.attend not in {"off", "latent"}:
         raise ValueError("no_cfg supports only attend=off and attend=latent")
+    if request.method in HYBRID_METHODS and request.attend != "latent":
+        raise ValueError("APG+A&E+CONFORM aliases require attend=latent")
+    if request.method in HYBRID_METHODS and request.subjects_path:
+        raise ValueError("APG+A&E+CONFORM aliases use spaCy semantic groups")
     if request.benchmark not in BENCHMARKS:
         raise ValueError(f"unknown benchmark {request.benchmark!r}")
     if request.category and request.benchmark != "oneig":
@@ -112,12 +231,15 @@ def resolve(request):
         raise ValueError("samples must be positive")
     if request.limit is not None and request.limit < 1:
         raise ValueError("limit must be positive")
+    if request.prompt_ids is not None and not request.prompt_ids:
+        raise ValueError("prompt_ids must not be empty")
     path, params = _method_config(request.model, request.method)
     params["attend"] = request.attend
     prompts = _prompts(request)
     subjects = _subjects(request.subjects_path)
     request_data = asdict(request)
     request_data.pop("subjects_path", None)
+    request_data.pop("prompt_file", None)
     resolved = {
         "request": request_data,
         "model_id": MODEL_ID,
@@ -135,6 +257,10 @@ def resolve(request):
             for prompt in prompts
         ],
         "subjects": subjects,
+        "prompt_manifest_hash": (
+            hashlib.sha256(Path(request.prompt_file).expanduser().read_bytes()).hexdigest()
+            if request.benchmark == "custom" else None
+        ),
         "source": _source_hash(),
     }
     fingerprint = hashlib.sha256(_json(resolved).encode()).hexdigest()[:16]
@@ -158,6 +284,8 @@ def create(request, output_root=None):
         "request": asdict(request),
         "model_config": model_config,
         "subjects": resolved["subjects"],
+        "prompts": resolved["prompts"],
+        "prompt_manifest_hash": resolved.get("prompt_manifest_hash"),
         "source_hash": resolved["source"],
     }
     if paths.run_config.is_file():
@@ -179,7 +307,7 @@ def create(request, output_root=None):
                 prompt.id,
                 sample,
             )
-            items.append(M.ManifestItem(ref, prompt.text))
+            items.append(M.ManifestItem(ref, prompt.text, prompt.meta))
     M.write_manifest(paths, items)
     return paths, data, [item.ref for item in items]
 
@@ -310,9 +438,12 @@ def submit_stage(
     cpus=6,
     account="",
     allow_partial=False,
+    walltime=None,
 ):
     if stage not in {"generate", "validate"}:
         raise ValueError("stage must be generate or validate")
+    if stage == "validate" and data["request"]["benchmark"] == "custom":
+        raise ValueError("custom prompt runs support generation only")
     if stage == "generate":
         if allow_partial:
             raise ValueError("allow_partial is available only for validation")
@@ -331,16 +462,17 @@ def submit_stage(
         suffix = hashlib.sha256(_json(shard.item_ids).encode()).hexdigest()[:8]
         path = shard.save(shard_dir / f"{shard.name}_{suffix}.json")
         job_id = submit(
-            REPO_ROOT,
-            path,
-            paths.logs,
-            shard.phase,
-            shard.bench,
-            shard.category,
-            partition,
-            gpu_type,
-            cpus,
-            account,
+            repo_root=REPO_ROOT,
+            shard=path,
+            logs=paths.logs,
+            phase=shard.phase,
+            benchmark=shard.bench,
+            category=shard.category,
+            partition=partition,
+            gpu_type=gpu_type,
+            cpus=cpus,
+            account=account,
+            walltime=walltime,
         )
         row = {
             "job_id": job_id,

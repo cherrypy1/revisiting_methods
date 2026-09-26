@@ -35,7 +35,7 @@ def worker_command(repo_root, shard, phase, benchmark):
     python = python_for(phase, benchmark)
     tmp = "/tmp/assergievskii/cfgbench-${SLURM_JOB_ID}"
     parts = [
-        "module load gnu14/14.1 2>/dev/null || true",
+        "module swap gnu8 gnu14/14.1 2>/dev/null || module load gnu14/14.1",
         f"export VIRTUAL_ENV={shlex.quote(str(python.parent.parent))}",
         f"export PATH={shlex.quote(str(python.parent))}:$PATH",
         f"export TMPDIR=${{SLURM_TMPDIR:-{tmp}}}",
@@ -57,6 +57,7 @@ def submit(
     gpu_type="v100",
     cpus=6,
     account="",
+    walltime=None,
     dependency=None,
 ):
     logs = Path(logs)
@@ -71,7 +72,7 @@ def submit(
         "-c",
         str(cpus),
         "-t",
-        walltime_for(phase, benchmark, category),
+        walltime or walltime_for(phase, benchmark, category),
         "-J",
         name,
         "-o",

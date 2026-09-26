@@ -15,7 +15,7 @@ import shutil
 import time
 from pathlib import Path
 
-from ..benchmarks.base import GenItem
+from ..benchmarks.base import GenItem, PromptSpec
 from ..benchmarks.registry import get_benchmark
 from ..config import method_config_path
 from ..models.registry import get_model
@@ -55,9 +55,6 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
     if not pending:
         return
 
-    bench = get_benchmark(shard.bench)
-    # key by (category, id): OneIG ids are unique only within a category
-    pmap = {(p.category, p.id): p for p in bench.prompts()}
     run_data = read_json(shard.run_config) if shard.run_config else None
     if run_data:
         if run_data.get("fingerprint") != shard.fingerprint:
@@ -67,6 +64,17 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
         cfg = method_config_path(shard.model, shard.config)
         if cfg is None:
             raise FileNotFoundError(f"no method config for {shard.model}/{shard.config}")
+    if shard.bench == "custom":
+        pmap = {
+            (row["category"], row["id"]): PromptSpec(
+                row["id"], row["text"], row["category"], row.get("meta") or {}
+            )
+            for row in (run_data or {}).get("prompts", [])
+        }
+    else:
+        bench = get_benchmark(shard.bench)
+        # key by (category, id): OneIG ids are unique only within a category
+        pmap = {(p.category, p.id): p for p in bench.prompts()}
     try:
         handle = get_model(shard.model).load(cfg)
     except Exception as e:
@@ -98,6 +106,9 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
                         f"{ref.category}/{ref.prompt_id}"
                     )
                 extra = {"subjects": override} if override is not None else {}
+                groups = (p.meta or {}).get("token_groups")
+                if groups:
+                    extra["token_groups"] = groups
                 img = handle.generate(p.text, seed=seed, n=1, **extra)[0]
             except Exception as e:  # isolate per-item failures
                 log.error("gen FAILED %s: %s", ref.item_id, e)
@@ -105,6 +116,7 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
                                      gen_time_s=0.0, status="failed",
                                      run_fingerprint=shard.fingerprint)
                 side["error"] = str(e)
+                side["prompt_meta"] = p.meta or {}
                 write_json_atomic(paths.sidecar(ref), side)
                 continue
             dt = time.time() - t0
@@ -115,18 +127,17 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
             img.save(tmp, format="PNG")
             os.replace(tmp, ip)
             metadata = handle.metadata() if hasattr(handle, "metadata") else None
-            write_json_atomic(
-                paths.sidecar(ref),
-                build_sidecar(
-                    ref,
-                    text=p.text,
-                    seed=seed,
-                    params=params,
-                    gen_time_s=round(dt, 3),
-                    run_fingerprint=shard.fingerprint,
-                    attend=metadata,
-                ),
+            side = build_sidecar(
+                ref,
+                text=p.text,
+                seed=seed,
+                params=params,
+                gen_time_s=round(dt, 3),
+                run_fingerprint=shard.fingerprint,
+                attend=metadata,
             )
+            side["prompt_meta"] = p.meta or {}
+            write_json_atomic(paths.sidecar(ref), side)
             meter.tick()
             if n % 5 == 0 or shard.verbose:
                 eta = meter.eta_s(len(pending) - n)
@@ -140,6 +151,8 @@ def _run_gen(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
 
 
 def _run_eval(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
+    if shard.bench == "custom":
+        raise RuntimeError("custom prompt runs support generation only, not validation")
     refs = [ItemRef.parse(i) for i in shard.item_ids]
     have = [r for r in refs if gen_done(paths, r, shard.fingerprint)]
     if not have:

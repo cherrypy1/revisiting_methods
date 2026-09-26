@@ -6,6 +6,7 @@ import torch
 from diffusers.pipelines.flux2.pipeline_output import Flux2PipelineOutput
 
 from . import attend as attend_ops
+from . import conform as conform_ops
 from .cfg import XLA_AVAILABLE, Flux2KleinPipeline, compute_empirical_mu, retrieve_timesteps
 from .guidance import METHODS, Term, combine, flow_step, role_latents, routed_step
 from .guidance import apg as apg_ops
@@ -99,6 +100,57 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
             max_refinement=max_refinement,
         )
 
+    def _hybrid(
+        self,
+        latent,
+        step,
+        timestep,
+        tokens,
+        semantic,
+        map_size,
+        prompt_embeds,
+        text_ids,
+        latent_ids,
+        image_latents,
+        image_latent_ids,
+        attention_kwargs,
+        objective,
+        conform_weight,
+        previous,
+        max_refinement,
+    ):
+        def probe_fn(work):
+            def call():
+                self._predict(
+                    work,
+                    timestep,
+                    prompt_embeds,
+                    text_ids,
+                    latent_ids,
+                    image_latents,
+                    image_latent_ids,
+                    "attend",
+                    attention_kwargs,
+                )
+
+            return attend_ops.probe(
+                self.transformer, tokens.token_positions, latent.shape[1], call
+            )
+
+        return conform_ops.hybrid_step(
+            latent,
+            step,
+            tokens,
+            semantic,
+            map_size[0],
+            map_size[1],
+            probe_fn,
+            objective,
+            conform_weight=conform_weight,
+            previous=previous,
+            max_refinement=max_refinement,
+        )
+
     def __call__(
         self,
         image: list[PIL.Image.Image] | PIL.Image.Image | None = None,
@@ -110,7 +162,10 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
         guidance_scale: float = 7,
         method: str = "cfg",
         attend: str = "off",
+        attention_objective: str = "attend",
+        conform_weight: float = 1,
         subjects: list[str] | None = None,
+        token_groups: list[list[str]] | None = None,
         negative_prompt: str | list[str] = "",
         use_cfgpp: bool = True,
         use_cfg_zero_star: bool = True,
@@ -152,6 +207,14 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
             raise ValueError(f"unknown Attend-and-Excite mode {attend!r}")
         if method == "no_cfg" and attend not in {"off", "latent"}:
             raise ValueError("no_cfg supports only attend=off and attend=latent")
+        objectives = {"attend", *conform_ops.OBJECTIVES}
+        if attention_objective not in objectives:
+            raise ValueError(f"unknown attention objective {attention_objective!r}")
+        if attention_objective != "attend":
+            if method != "apg" or attend != "latent":
+                raise ValueError("CONFORM hybrids require method=apg and attend=latent")
+            if subjects is not None:
+                raise ValueError("CONFORM hybrids use token_groups or automatic groups")
         if attend != "off" and (not isinstance(prompt, str) or num_images_per_prompt != 1):
             raise ValueError("Attend-and-Excite currently requires one prompt and one image")
 
@@ -295,19 +358,44 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
         self._num_timesteps = len(timesteps)
 
         tokens = None
+        semantic = None
         if attend != "off":
-            found = attend_ops.extract_subjects(prompt, subjects)
+            if attention_objective == "attend":
+                found = attend_ops.extract_subjects(prompt, subjects)
+            else:
+                if token_groups is None:
+                    semantic_groups = conform_ops.extract_semantic_groups(prompt)
+                else:
+                    semantic_groups = conform_ops.manual_semantic_groups(
+                        prompt, token_groups
+                    )
+                found = [group.root for group in semantic_groups]
             if not found:
                 raise ValueError("Attend-and-Excite found no NOUN or PROPN subjects")
             tokens = attend_ops.prompt_tokens(
                 self.tokenizer, prompt, found, max_length=max_sequence_length
             )
+            if attention_objective != "attend":
+                semantic = conform_ops.map_semantic_tokens(tokens, semantic_groups)
             self.last_attend_metadata = {
                 "mode": attend,
+                "objective": attention_objective,
                 "subjects": tokens.metadata(),
                 "steps": [],
             }
+            if token_groups is not None:
+                self.last_attend_metadata["manual_token_groups"] = token_groups
+            if semantic is not None:
+                self.last_attend_metadata["semantic_groups"] = semantic.metadata(tokens)
             self.transformer.requires_grad_(False)
+        if method == "apg":
+            if self.last_attend_metadata is None:
+                self.last_attend_metadata = {
+                    "mode": "off",
+                    "objective": "none",
+                    "steps": [],
+                }
+            self.last_attend_metadata["apg_steps"] = []
 
         processors = None
         if method == "pag":
@@ -325,6 +413,7 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
 
         self.scheduler.set_begin_index(0)
         momentum_buffer = None
+        previous_maps = None
         try:
             with self.progress_bar(total=num_inference_steps) as progress:
                 for index, timestep in enumerate(timesteps):
@@ -332,25 +421,44 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
                         continue
                     self._current_timestep = timestep
                     delta = torch.zeros_like(latents)
+                    step_metadata = None
                     if tokens is not None and tokens.groups and index <= 14:
                         with torch.enable_grad():
-                            changed, metadata = self._attend(
-                                latents,
-                                index,
-                                timestep,
-                                tokens,
-                                map_size,
-                                prompt_embeds,
-                                text_ids,
-                                latent_ids,
-                                image_latents,
-                                image_latent_ids,
-                                base_attention,
-                                attend_max_refinement,
-                            )
+                            if attention_objective == "attend":
+                                changed, step_metadata = self._attend(
+                                    latents,
+                                    index,
+                                    timestep,
+                                    tokens,
+                                    map_size,
+                                    prompt_embeds,
+                                    text_ids,
+                                    latent_ids,
+                                    image_latents,
+                                    image_latent_ids,
+                                    base_attention,
+                                    attend_max_refinement,
+                                )
+                            else:
+                                changed, step_metadata, previous_maps = self._hybrid(
+                                    latents,
+                                    index,
+                                    timestep,
+                                    tokens,
+                                    semantic,
+                                    map_size,
+                                    prompt_embeds,
+                                    text_ids,
+                                    latent_ids,
+                                    image_latents,
+                                    image_latent_ids,
+                                    base_attention,
+                                    attention_objective,
+                                    conform_weight,
+                                    previous_maps,
+                                    attend_max_refinement,
+                                )
                         delta = changed - latents
-                        if metadata is not None:
-                            self.last_attend_metadata["steps"].append(metadata)
                     roles = role_latents(latents, delta, attend)
 
                     with torch.no_grad():
@@ -538,6 +646,7 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
                                     oseg_scale,
                                 )
                             elif method == "apg" and use_apg:
+                                apg_metadata = {}
                                 velocity, momentum_buffer = apg_ops.velocity(
                                     roles["positive"],
                                     roles["negative"],
@@ -545,10 +654,16 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
                                     negative,
                                     scheduler_sigmas[index],
                                     guidance_scale,
-                                    apg_eta,
-                                    apg_step_radius,
-                                    apg_momentum,
-                                    momentum_buffer,
+                                    eta=apg_eta,
+                                    radius=apg_step_radius,
+                                    momentum=apg_momentum,
+                                    momentum_buffer=momentum_buffer,
+                                    metadata=apg_metadata,
+                                )
+                                if step_metadata is not None:
+                                    step_metadata["apg"] = apg_metadata
+                                self.last_attend_metadata["apg_steps"].append(
+                                    {"step": index, **apg_metadata}
                                 )
                                 terms = None
                             elif method == "apg":
@@ -588,6 +703,9 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
                             )
                         if latents.dtype != old_dtype and torch.backends.mps.is_available():
                             latents = latents.to(old_dtype)
+
+                    if step_metadata is not None:
+                        self.last_attend_metadata["steps"].append(step_metadata)
 
                     if callback_on_step_end is not None:
                         values = {key: locals()[key] for key in callback_on_step_end_tensor_inputs}

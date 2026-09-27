@@ -1,0 +1,8 @@
+# SANA 1.5 1.6B — oseg. fp32 (bf16 emulated on V100/sm70; fp16 NaNs at gs>=4.5).
+# Method params live in pipelines/sana/oseg.py (they are fixed at construction because
+# the guidance wrapper is installed around the transformer).
+pipeline: pipelines.sana.oseg
+generation_params:
+  num_inference_steps: 20
+  guidance_scale: 3.0
+  negative_prompt: ""

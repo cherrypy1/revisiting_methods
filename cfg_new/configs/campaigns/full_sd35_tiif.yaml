@@ -1,0 +1,31 @@
+# Full classical-method sweep on SD3.5 — tiif.
+# 10 methods x 277 prompts = 2770 images, ~13 GPU-h.
+# Jobs capped at 11h walltime so nothing exceeds the 12h limit; cfgbench replaces a
+# job when it expires and resumes from the filesystem, so long shards are safe.
+# Outputs live on /scratch (home quota is nearly full).
+name: full_sd35_tiif
+out_root: /scratch/ws/aaturevich-cfgbench/outputs/full_sd35_tiif
+models: [sd35]
+configs:
+  - no_cfg
+  - cfg
+  - cfgpp
+  - cfg0s
+  - apg
+  - tcfg
+  - sag
+  - oseg
+  - pag
+  - seg_sigma10_cfg3
+benchmarks: [tiif]
+samples_per_prompt: {tiif: 1}
+seed: 0
+sample_seed: 0
+pool:
+  partition: rocky
+  gpu_type: v100
+  gpus_per_job: 1
+  cpus_per_gpu: 6
+  walltime: "11:00:00"
+  max_jobs: 3
+verbose: false

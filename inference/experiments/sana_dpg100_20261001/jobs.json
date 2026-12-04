@@ -1,0 +1,140 @@
+{
+  "prompt_manifest_sha256": "2db8634aa3b1230fa56cd35a62532bd035927303d4a4d6fc55e2b19af456c87f",
+  "jobs": [
+    {
+      "method": "cfg",
+      "variant": "current",
+      "job_id": "4369040"
+    },
+    {
+      "method": "cfg",
+      "variant": "minus30",
+      "job_id": "4369041"
+    },
+    {
+      "method": "cfg",
+      "variant": "plus30",
+      "job_id": "4369042"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "current",
+      "job_id": "4369043"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "minus30",
+      "job_id": "4369044"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "plus30",
+      "job_id": "4369045"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "current",
+      "job_id": "4369046"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "minus30",
+      "job_id": "4369047"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "plus30",
+      "job_id": "4369048"
+    },
+    {
+      "method": "apg",
+      "variant": "current",
+      "job_id": "4369049"
+    },
+    {
+      "method": "apg",
+      "variant": "minus30",
+      "job_id": "4369050"
+    },
+    {
+      "method": "apg",
+      "variant": "plus30",
+      "job_id": "4369051"
+    },
+    {
+      "method": "tcfg",
+      "variant": "current",
+      "job_id": "4369052"
+    },
+    {
+      "method": "tcfg",
+      "variant": "minus30",
+      "job_id": "4369053"
+    },
+    {
+      "method": "tcfg",
+      "variant": "plus30",
+      "job_id": "4369054"
+    },
+    {
+      "method": "pag",
+      "variant": "current",
+      "job_id": "4369055"
+    },
+    {
+      "method": "pag",
+      "variant": "minus30",
+      "job_id": "4369056"
+    },
+    {
+      "method": "pag",
+      "variant": "plus30",
+      "job_id": "4369057"
+    },
+    {
+      "method": "sag",
+      "variant": "current",
+      "job_id": "4369058"
+    },
+    {
+      "method": "sag",
+      "variant": "minus30",
+      "job_id": "4369059"
+    },
+    {
+      "method": "sag",
+      "variant": "plus30",
+      "job_id": "4369060"
+    },
+    {
+      "method": "seg",
+      "variant": "current",
+      "job_id": "4369061"
+    },
+    {
+      "method": "seg",
+      "variant": "minus30",
+      "job_id": "4369062"
+    },
+    {
+      "method": "seg",
+      "variant": "plus30",
+      "job_id": "4369063"
+    },
+    {
+      "method": "oseg",
+      "variant": "current",
+      "job_id": "4369064"
+    },
+    {
+      "method": "oseg",
+      "variant": "minus30",
+      "job_id": "4369065"
+    },
+    {
+      "method": "oseg",
+      "variant": "plus30",
+      "job_id": "4369066"
+    }
+  ]
+}

@@ -106,7 +106,7 @@ def cmd_cancel(args) -> None:
 
 
 def main(argv=None) -> None:
-    from .runs import ATTEND_MODES, BENCHMARKS, METHODS
+    from .runs import ATTEND_MODES, BENCHMARKS, METHODS, MODELS
 
     ap = argparse.ArgumentParser(prog="cfgbench")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -120,13 +120,13 @@ def main(argv=None) -> None:
     w.set_defaults(func=cmd_worker)
 
     pr = sub.add_parser("prompts", help="inspect a benchmark's prompts")
-    pr.add_argument("bench", help="geneval | oneig | dpg")
+    pr.add_argument("bench", help="geneval | oneig | dpg | tiif")
     pr.add_argument("-n", type=int, default=0, help="show first N prompts")
     pr.set_defaults(func=cmd_prompts)
 
     r = sub.add_parser("run", help="create or resume a fingerprinted run")
     r.add_argument("--run", dest="run_dir", help="existing fingerprinted run directory")
-    r.add_argument("--model", choices=["flux2_klein_base"])
+    r.add_argument("--model", choices=MODELS)
     r.add_argument("--method", choices=METHODS)
     r.add_argument("--attend", choices=ATTEND_MODES)
     r.add_argument("--benchmark", choices=BENCHMARKS)

@@ -1,0 +1,617 @@
+{
+  "model_id": "black-forest-labs/FLUX.2-klein-base-4B",
+  "model_path": "/home/assergievskii/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d",
+  "pipeline": "pipelines.flux2_klein_base.pipeline",
+  "torch_dtype": "float16",
+  "seed": 0,
+  "prompt_manifest_sha256": "2db8634aa3b1230fa56cd35a62532bd035927303d4a4d6fc55e2b19af456c87f",
+  "prompt_ids": [
+    "partiprompts285",
+    "partiprompts6",
+    "173",
+    "localized19",
+    "whoops29",
+    "vrd18",
+    "partiprompts321",
+    "partiprompts134",
+    "stanford37",
+    "partiprompts235",
+    "diffusiondb16",
+    "whoops16",
+    "87",
+    "midjourney6",
+    "88",
+    "274",
+    "drawtext4",
+    "COCOval2014000000014635",
+    "partiprompts147",
+    "281",
+    "235",
+    "partiprompts184",
+    "stanford28",
+    "285",
+    "partiprompts227",
+    "partiprompts85",
+    "partiprompts158",
+    "countbench26",
+    "posescript1",
+    "localized21",
+    "213",
+    "123",
+    "271",
+    "partiprompts31",
+    "10",
+    "vrd31",
+    "partiprompts19",
+    "drawtext27",
+    "partiprompts175",
+    "214",
+    "COCOval2014000000537211",
+    "diffusiondb22",
+    "drawtext17",
+    "92",
+    "posescript2",
+    "267",
+    "247",
+    "partiprompts165",
+    "whoops22",
+    "vrd24",
+    "30",
+    "partiprompts130",
+    "partiprompts111",
+    "6",
+    "partiprompts189",
+    "countbench24",
+    "partiprompts105",
+    "posescript14",
+    "268",
+    "partiprompts16",
+    "drawtext23",
+    "partiprompts11",
+    "COCOval2014000000424349",
+    "COCOval2014000000509270",
+    "COCOval2014000000465130",
+    "16",
+    "localized20",
+    "stanford36",
+    "226",
+    "264",
+    "7",
+    "COCOval2014000000055053",
+    "170",
+    "partiprompts297",
+    "midjourney3",
+    "drawtext11",
+    "diffusiondb1",
+    "partiprompts57",
+    "midjourney29",
+    "posescript24",
+    "vrd3",
+    "partiprompts233",
+    "250",
+    "partiprompts173",
+    "42",
+    "vrd19",
+    "partiprompts193",
+    "COCOval2014000000516248",
+    "drawtext25",
+    "128",
+    "midjourney21",
+    "45",
+    "diffusiondb2",
+    "partiprompts260",
+    "COCOval2014000000284772",
+    "partiprompts7",
+    "COCOval2014000000010363",
+    "diffusiondb17",
+    "182",
+    "147"
+  ],
+  "source_sha256": {
+    "pipelines/flux2_klein_base/cfg.py": "245b2e575f88796f8b65308ae5711ee032f7108844282cd1bbf3c9f554d45b6b",
+    "pipelines/flux2_klein_base/pipeline.py": "6bcffc342602b43ed24aaa0b77a1607da53ff3adb5c79d37fca6c6fbdb76ab48",
+    "pipelines/flux2_klein_base/attend.py": "23df0c41ba70c687b38d4e70088292abc0dac11dc1602b386e2fcc4f421ccb22",
+    "pipelines/flux2_klein_base/conform.py": "8c5f71e4fe019e2f472305340f02c8c384f58e74c2cc88edf5260a0915999b97",
+    "pipelines/flux2_klein_base/guidance/__init__.py": "97fd5023af2b7ac3dbb65118fda62566feaa6f2a4b4c4c4dd864def7b66ff11e",
+    "pipelines/flux2_klein_base/guidance/apg.py": "f5add143da4bbd48b1193cf2ee07f424be1a36707d3b96353f0fe70141507bef",
+    "pipelines/flux2_klein_base/guidance/cfg.py": "cf70d2c7e74f71ad6d6714aa75040918f3d3dcffa0f6b49c93e55197c10b0406",
+    "pipelines/flux2_klein_base/guidance/cfg0s.py": "8598fb4e7205407566784dbb50d26d239af068208ecdc0a7561cab8e85271522",
+    "pipelines/flux2_klein_base/guidance/cfgpp.py": "899c15c1ebb79f6dbbcedfe17b7315ac561e03bcd8729e2085737699b0421f85",
+    "pipelines/flux2_klein_base/guidance/common.py": "09f1907c53b62897af435fafdfc4f9bc460a4cdabd900253f5a3af816ceec62d",
+    "pipelines/flux2_klein_base/guidance/oseg.py": "093a34e7bf717e2ef21aaa2ea0a673da4ca33179304e52c657c1009b706e5273",
+    "pipelines/flux2_klein_base/guidance/pag.py": "bf481e11efdbdae594dba6144be0aa24f52c31c872cecbe670eb09d4bea45540",
+    "pipelines/flux2_klein_base/guidance/processors.py": "6bbb065abff55dd800c10e5c2dca359eeceb163a8161c18c86d6897a7c78f30a",
+    "pipelines/flux2_klein_base/guidance/sag.py": "4fa3b6af52c0469305904fb5b31a7b086e4032657dc2af813e46ab1ae4c8b7d5",
+    "pipelines/flux2_klein_base/guidance/seg.py": "625b035d0a03f42eac08c090dc01343777755229e0b8edb2451a9b3594fe5be6",
+    "pipelines/flux2_klein_base/guidance/tcfg.py": "ded52cf2d03071d077e5fd44a67237d00d8ce80927f51a24e7b9859725b141ad",
+    "cfgbench/models/diffusers_adapter.py": "42f1ff221adf943d46224ef95135d60d36731d1b4fcd4094f9cdcaee6470edc4",
+    "cfgbench/benchmarks/dpg.py": "9d0a9f7cfe4a4a88b759745f139f338374aba8a3881c67e9ead192608df7ac84",
+    "cfgbench/benchmarks/dpg_runner.py": "67ecb7b7233af9647e6566904b2cb456d2a95e4f946c1ab8794fa92c9433c917",
+    "cfgbench/benchmarks/_util.py": "19454ace24693cd06226e08a4b75084291ee99dfedffdabe57aefe8c87d9cd64",
+    "tools/flux_dpg100.py": "593e8f85677ae0d2c2438272b28ac9ea66cec7fa267cc954edc06f2edb8d52fc",
+    "tools/flux_dpg100.sbatch": "fc75e6f1af9d41b6bb18cc54b5d9707d6ea281f5af60dd6e887c2f8b2a73fceb",
+    "tools/sana_dpg100.py": "368c1451c358d56957f9022b8b29f23ac266dc7948f98dfb7bef6773ed44ea07",
+    "configs/flux2_klein_base/cfg.yaml": "42fe89ca50c5bd16b300e2cb9a39ba3588319b6c83080d23c52ca9c1fcdb5450",
+    "configs/flux2_klein_base/cfgpp.yaml": "c35e76b7c7181aa2f989b8debcab773f3aeae6e5f6f757acc3d368d627a38457",
+    "configs/flux2_klein_base/cfg0s.yaml": "1fcdfa4c66775a8243a78caa491a5b951e0d29c07f51896352c29fc0e61b3d7e",
+    "configs/flux2_klein_base/apg.yaml": "889600188f5fb073961ad152d9a57a61b4ef6b77068c2d27dac148dc916a9295",
+    "configs/flux2_klein_base/tcfg.yaml": "b74c581007bd8617800b19efcc93310fa1fa2680773fc8a5875c65b949372609",
+    "configs/flux2_klein_base/pag.yaml": "96a12a0daf51f6e54aca43fc8c9808228018adcead64c6d63da4b5eed7bfcc4d",
+    "configs/flux2_klein_base/sag.yaml": "2d0cfbbe1c38c38c0284dba49ad0af5123f115bcd3219ebd00466c328d895a52",
+    "configs/flux2_klein_base/seg_sigma10.yaml": "833dd8b3d5a5844ccddb6ca3ca8fde7fc7fd1043e3f65ce43598f8e9a16fe2ed",
+    "configs/flux2_klein_base/oseg.yaml": "c46b6f3c636bdb497badd4bba2718611ce029eb0d661e6630cb272414b3d5123"
+  },
+  "runs": [
+    {
+      "method": "cfg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "method": "cfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.9,
+        "method": "cfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 9.1,
+        "method": "cfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfgpp",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.2,
+        "method": "cfgpp",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfgpp",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 0.84,
+        "method": "cfgpp",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfgpp",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.56,
+        "method": "cfgpp",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg0s",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "method": "cfg0s",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg0s",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.9,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "method": "cfg0s",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg0s",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 9.1,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "method": "cfg0s",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "apg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 10.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "method": "apg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "apg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "method": "apg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "apg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 13.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "method": "apg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "tcfg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 12.0,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "method": "tcfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "tcfg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 8.4,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "method": "tcfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "tcfg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 15.6,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "method": "tcfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "pag",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.5,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "method": "pag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "pag",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.15,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "method": "pag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "pag",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.85,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "method": "pag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "sag",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.0,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "method": "sag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "sag",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.5,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "method": "sag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "sag",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 6.5,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "method": "sag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "seg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "method": "seg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "seg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 2.8,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "method": "seg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "seg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.2,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "method": "seg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "oseg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "method": "oseg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "oseg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 2.8,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "method": "oseg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "oseg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.2,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "method": "oseg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      }
+    }
+  ]
+}

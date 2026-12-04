@@ -1,0 +1,61 @@
+{
+  "prompt_manifest_sha256": "2db8634aa3b1230fa56cd35a62532bd035927303d4a4d6fc55e2b19af456c87f",
+  "jobs": [
+    {
+      "method": "pag",
+      "variant": "cfg3_pag1",
+      "job_id": "4376357",
+      "settings": {
+        "guidance_scale": 3.0,
+        "params": {
+          "ptb_scale": 1.0,
+          "applied_layers": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "method": "pag",
+      "variant": "cfg3p5_pag1",
+      "job_id": "4376358",
+      "settings": {
+        "guidance_scale": 3.5,
+        "params": {
+          "ptb_scale": 1.0,
+          "applied_layers": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "method": "pag",
+      "variant": "cfg3p5_pag0p5",
+      "job_id": "4376359",
+      "settings": {
+        "guidance_scale": 3.5,
+        "params": {
+          "ptb_scale": 0.5,
+          "applied_layers": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "method": "pag",
+      "variant": "cfg4_pag0p5",
+      "job_id": "4376360",
+      "settings": {
+        "guidance_scale": 4.0,
+        "params": {
+          "ptb_scale": 0.5,
+          "applied_layers": [
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

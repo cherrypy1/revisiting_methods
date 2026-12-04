@@ -1,0 +1,450 @@
+{
+  "plan_sha256": "c5dc4b46ec6c2337a38bc68557402771e2d16478cda537b9023a5e36390c2d3f",
+  "prompt_manifest_sha256": "2db8634aa3b1230fa56cd35a62532bd035927303d4a4d6fc55e2b19af456c87f",
+  "jobs": [
+    {
+      "method": "cfg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.cfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377193"
+    },
+    {
+      "method": "cfg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.cfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.25,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377194"
+    },
+    {
+      "method": "cfg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.cfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 8.75,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377195"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.cfgpp",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.2,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377196"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.cfgpp",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 0.9,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377197"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.cfgpp",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.5,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377198"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.cfg0s",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377199"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.cfg0s",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.25,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377200"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.cfg0s",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 8.75,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377201"
+    },
+    {
+      "method": "apg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.apg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 10.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377202"
+    },
+    {
+      "method": "apg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.apg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.5,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377203"
+    },
+    {
+      "method": "apg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.apg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 12.5,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377204"
+    },
+    {
+      "method": "tcfg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.tcfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 12.0,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377205"
+    },
+    {
+      "method": "tcfg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.tcfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 9.0,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377206"
+    },
+    {
+      "method": "tcfg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.tcfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 15.0,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377207"
+    },
+    {
+      "method": "pag",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.pag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.5,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377208"
+    },
+    {
+      "method": "pag",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.pag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.375,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377209"
+    },
+    {
+      "method": "pag",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.pag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.625,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377210"
+    },
+    {
+      "method": "sag",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.sag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.0,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377211"
+    },
+    {
+      "method": "sag",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.sag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.75,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377212"
+    },
+    {
+      "method": "sag",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.sag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 6.25,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377213"
+    },
+    {
+      "method": "seg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.seg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377214"
+    },
+    {
+      "method": "seg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.seg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.0,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377215"
+    },
+    {
+      "method": "seg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.seg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.0,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377216"
+    },
+    {
+      "method": "oseg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.oseg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377217"
+    },
+    {
+      "method": "oseg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.oseg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.0,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377218"
+    },
+    {
+      "method": "oseg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.oseg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.0,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      },
+      "job_id": "4377219"
+    }
+  ]
+}

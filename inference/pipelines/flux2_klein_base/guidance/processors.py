@@ -147,6 +147,7 @@ class GuidanceAttnProcessor(Flux2AttnProcessor):
         kv_cache=None,
         kv_cache_mode=None,
         num_ref_tokens=0,
+        guidance_kwargs=None,
         **kwargs,
     ):
         batch = hidden_states.shape[0]
@@ -177,7 +178,7 @@ class GuidanceAttnProcessor(Flux2AttnProcessor):
         if image_rotary_emb is not None:
             query = apply_rotary_emb(query, image_rotary_emb, sequence_dim=1)
             key = apply_rotary_emb(key, image_rotary_emb, sequence_dim=1)
-        image_len, height, width, _ = _method_values(self.mode, kwargs, text_len)
+        image_len, height, width, _ = _method_values(self.mode, guidance_kwargs or kwargs, text_len)
         start = text_len + (num_ref_tokens if kv_cache_mode == "extract" else 0)
         if self.mode == "pag" and self.do_perturb:
             attention_mask = identity_mask(query, start, image_len, attention_mask)
@@ -262,6 +263,7 @@ class GuidanceParallelAttnProcessor(Flux2ParallelSelfAttnProcessor):
         kv_cache_mode=None,
         num_ref_tokens=0,
         num_txt_tokens=0,
+        guidance_kwargs=None,
         **kwargs,
     ):
         batch = hidden_states.shape[0]
@@ -284,7 +286,7 @@ class GuidanceParallelAttnProcessor(Flux2ParallelSelfAttnProcessor):
             query = apply_rotary_emb(query, image_rotary_emb, sequence_dim=1)
             key = apply_rotary_emb(key, image_rotary_emb, sequence_dim=1)
         image_len, height, width, text_len = _method_values(
-            self.mode, kwargs, num_txt_tokens
+            self.mode, guidance_kwargs or kwargs, num_txt_tokens
         )
         start = text_len + (num_ref_tokens if kv_cache_mode == "extract" else 0)
         if self.mode == "pag" and self.do_perturb:

@@ -1,0 +1,232 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLUX.2 · CFG и PAG</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#172c30;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1370px,96%);margin:24px auto 60px}h1{font:500 clamp(31px,4vw,54px)/1.07 Georgia,serif;margin:0 0 15px}h2{font:500 27px/1.22 Georgia,serif;margin:24px 0 12px}
+h3{margin:0 0 6px;font-size:17px}p{margin:6px 0 12px}fieldset{border:0;padding:0;margin:0}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:15px 0}
+label{display:grid;gap:4px;font-size:14px;color:#334b4d}select,button{padding:7px 10px;background:white;border:1px solid #8da49e;border-radius:4px;color:#183634;font:inherit}button{cursor:pointer}select:focus-visible,button:focus-visible{outline:2px solid #ae542c}
+#originals,.panels,.overviews{display:grid;gap:14px}.panels,.overviews{grid-template-columns:repeat(3,minmax(0,1fr))}#originals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:12px;background:white;border:1px solid #d5dad3;border-radius:6px;min-width:0}.orig{display:flex;gap:16px;align-items:center}.orig img{width:clamp(120px,15vw,220px);height:auto}.prompt{max-width:1070px;font-family:Georgia,serif;font-size:18px}
+.bar{background:#e8ede7;padding:12px;border-radius:5px}.muted{color:#425752;font-size:14px}.map{width:100%;aspect-ratio:1;display:block;background:#e9e9e2;image-rendering:pixelated}.frame{width:100%;aspect-ratio:1;display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.zoom .pair{grid-template-columns:1fr}.zoom .frame{display:none}.overview{width:100%;height:auto;image-rendering:pixelated;cursor:crosshair}.overviews label{display:block}.curve{width:100%;height:115px;cursor:crosshair}#slider{width:min(40vw,480px)}output{font-variant-numeric:tabular-nums}summary{cursor:pointer}details{margin-top:15px}.legend{display:inline-block;width:125px;height:10px;background:linear-gradient(to right,#121927,#344768,#258e88,#e7c34a,#fff3ca)}.stack{display:flex;align-items:center;gap:8px}#state{min-height:20px}button:hover{background:#f1f4ec}.film{display:grid;grid-template-columns:52px repeat(6,minmax(45px,1fr));gap:4px;align-items:center;margin-bottom:12px;overflow-x:auto}.film button{padding:1px;border:2px solid transparent;line-height:1}.film img{width:100%;display:block}.film button[aria-pressed=true]{border-color:#b75826}.film small{text-align:center}.film b{font-size:12px}
+@media(max-width:700px){.panels,.overviews{grid-template-columns:1fr}#originals{gap:6px}.orig{display:block}.orig img{width:100%}main{width:95%}}
+
+body.three #originals{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.three .panels,body.three .overviews{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.three .orig{display:block}body.three .orig img{width:100%;max-width:320px}
+body.three .film{grid-template-columns:83px repeat(6,minmax(36px,1fr))}
+.termGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.termGrid canvas{width:100%;max-width:320px;height:auto;aspect-ratio:1;image-rendering:pixelated}
+#dpgAll{border-collapse:collapse;display:block;overflow-x:auto}#dpgAll td,#dpgAll th{padding:5px 10px;text-align:right;border-bottom:1px solid #d5dad3}#dpgAll td:first-child,#dpgAll th:first-child{text-align:left}.termGrid small{display:block}.termCurve{width:100%;height:auto}.controlNote{font-size:14px;color:#425752}
+@media(max-width:850px){body.three .panels,body.three .overviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body.three #originals{grid-template-columns:repeat(3,minmax(0,1fr))}body.three .orig{padding:5px}.termGrid{grid-template-columns:repeat(2,minmax(0,1fr))}body.three .panels,body.three .overviews{grid-template-columns:1fr}}
+.focusPair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px}.focusPair img{width:100%;height:auto}.focusPair h3{margin:0 0 6px}#sixStep{width:min(480px,70vw)}
+body.focus #originals .orig span{display:none}
+body.focus #originals{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.focus .panels,body.focus .overviews,.focusPair{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){body.focus .panels,body.focus .overviews{grid-template-columns:1fr}}
+.tableScroll{overflow-x:auto}#sceneScores{border-collapse:collapse;font-variant-numeric:tabular-nums}#sceneScores td,#sceneScores th{padding:5px 12px;border-bottom:1px solid #d5dad3;text-align:right}#sceneScores td:first-child,#sceneScores th:first-child{text-align:left}#sceneScores .current{background:#e8ede7}body.focus .otherComparison{display:none}
+#cosineValue{font-size:1.2em;font-variant-numeric:tabular-nums}
+#directionMeaning{margin:0 0 10px}.termGrid canvas{display:block;margin-bottom:6px}
+</style>
+<main><h1>FLUX.2 [klein] 4B · CFG и PAG</h1>
+<label>Промпт<select id="prompt"></select></label><p class="prompt" id="text"></p><p id="note"></p>
+<div id="originals"></div>
+<section id="sixFilm" hidden><h2>Три генерации на одном шаге</h2>
+<div class="controls"><label>Шаг <output id="sixStepNo"></output><input id="sixStep" type="range" min="1" max="30" value="15"></label></div>
+<div class="focusPair"><article><h3>CFG 4,5</h3><img id="baseFrame" alt="Кадр CFG 4,5"></article><article><h3>PAG · CFG 4,5 + PAG 1,5</h3><img id="pagFrame" alt="Кадр PAG"></article><article><h3>CFG 6,0</h3><img id="sixFrame" alt="Кадр CFG 6,0"></article></div>
+<p class="controlNote">Показана оценка готового изображения на выбранном шаге. Исходный шум одинаков.</p></section><h2>Генерация по шагам</h2><div class="film" id="film"></div>
+<section id="controlStudy" hidden><h2>Две поправки на общем входе CFG 4,5</h2>
+<p id="termIntro">На каждом шаге берём сохранённый латент CFG 4,5. Сравниваем включение PAG с повышением CFG до 7. Цвет первых двух карт показывает RMS по каналам скорости. Шкала общая для обеих поправок и всех 30 шагов промпта.</p>
+<div class="controls"><label>Шаг <output id="termStepNo"></output><input type="range" min="1" max="30" value="15" id="termSlider"></label>
+<label class="otherComparison">График<select id="termMetric"><option value="terms">Величины двух поправок</option><option value="cosine">Косинус между поправками</option><option value="ratio">Отношение RMS (PAG / CFG-scale)</option><option value="spatial_correlation">Корреляция двух карт величины</option><option value="pag_larger_fraction">Доля ячеек, где добавка PAG больше</option><option value="state_rms">Расстояние между траекториями · RMS</option><option value="update_diff_rms">Расхождение обновлений · RMS</option><option value="update_cos">Косинус обновлений траекторий</option></select></label></div>
+<div class="termGrid">
+<article class="card"><h3>Добавка PAG</h3><canvas id="pagPatch"></canvas><small>1,5 × (обычная − возмущённая скорость)</small></article>
+<article class="card"><h3>Добавка CFG scale</h3><canvas id="scalePatch"></canvas><small>+2,5 × (условная − безусловная скорость)</small></article>
+<article class="card"><h3>Совпадение направлений</h3><canvas id="thirdPatch"></canvas><small>Синий −1 · белый 0 · красный +1. Серый — нулевой вектор.</small></article></div>
+<div id="directionSummary" hidden>
+<p>Косинус первых двух поправок <output id="cosineValue"></output></p>
+<p id="directionMeaning" class="controlNote">По всему латенту выбранного шага. +1 — одинаковое направление, 0 — перпендикулярные направления, −1 — противоположные.</p>
+</div><p class="controlNote" id="termLegend"></p><details id="acrossScenes" hidden><summary>Сравнить пять сцен на этом шаге</summary>
+<p class="controlNote">RMS показывает величину изменения, cosine — совпадение направлений. Нажмите на сцену, чтобы открыть её кадры и карты на этом же шаге.</p>
+<div class="tableScroll"><table id="sceneScores"><thead><tr><th>Сцена</th><th>RMS (PAG − CFG 4,5)</th><th>RMS (CFG 6,0 − CFG 4,5)</th><th>RMS (PAG − CFG 6,0)</th><th>Косинус первых двух</th></tr></thead><tbody></tbody></table></div></details><div class="otherComparison"><canvas id="pairCurve" class="termCurve" width="1000" height="135"></canvas><output id="pairNumbers"></output>
+<p class="controlNote">Косинус сравнивает направления векторов изменений. Косинус +1 означает одно направление, 0 — перпендикулярные направления, −1 — противоположные. На графике двух добавок смена направления только у добавки CFG меняет знак их косинуса. RMS каждой добавки сохраняется.</p>
+<p class="controlNote">Карты показывают мгновенный эффект на одном входе. Для сравнения готовых генераций выберите на графике расстояние между траекториями или косинус их обновлений. Каждый прогон следует собственным обновлениям после общего начального шума.</p>
+</div><details><summary>DPG пяти промптов</summary><table id="dpgAll"><thead><tr><th>Промпт</th><th>CFG 7</th><th>CFG 4,5</th><th>PAG 4,5</th><th>PAG 4,5 − CFG 4,5</th></tr></thead><tbody></tbody></table></details>
+</section>
+<div class="bar"><div class="controls"><div class="stack"><button id="prev" aria-label="Предыдущий шаг">←</button><button id="next" aria-label="Следующий шаг">→</button></div><label>Шаг <output id="stepNo"></output><input type="range" min="1" max="30" value="15" id="slider"></label>
+<label>Блок<select id="layer"></select></label><label>Карта<select id="signal"></select></label><label>Голова attention<select id="head"></select></label><label>Обычная ветвь<select id="branch"><option value="0">С промптом</option><option value="1">Без промпта</option></select></label></div>
+<div class="controls"><label>Вид<select id="view"><option value="side">Кадр и карта</option><option value="overlay">Наложение</option><option value="map">Крупная карта</option></select></label>
+<label><span><input id="lockScale" type="checkbox"> Фиксировать шкалу при переходе между шагами</span></label><span><span class="legend"></span> <output id="range"></output></span></div></div>
+<p class="muted" id="desc"></p><div class="panels" id="panels"></div><div class="muted" id="state" role="status"></div>
+<h2>Слои и шаги</h2><p class="muted">Средняя величина изменения признаков между входом и выходом блока в обычной условной ветви. Нажмите на ячейку, чтобы выбрать слой и шаг. Диаграммы обычных ветвей имеют общую шкалу. Для PAG доступна карта разности признаков между обычной и возмущённой ветвями.</p><div class="overviews" id="overviews"></div>
+<h2>Изменения latent</h2><label>Величина<select id="metric"><option value="update_rms">RMS обновления</option><option value="cosine_with_cfg">Косинус обновлений PAG 4,5 и CFG 7</option><option value="pag_term_rms">RMS добавки PAG на входе PAG</option><option value="scale_term_rms">RMS эффекта масштаба 7 → 4,5 на входе PAG</option></select></label><canvas id="curve" class="curve" width="1000" height="115"></canvas><output id="numbers"></output>
+<details><summary>Как читать измерения</summary><p id="storage"></p><p>Пять отобранных визуально пар из 100 промптов DPG, seed 0, 1024×1024, 30 шагов. DPG на шкале от 0 до 1 относится к финальному изображению. Промежуточный кадр показывает декодированную оценку чистого latent до обновления на выбранном шаге. Ветка PAG с возмущением участвует в том же обновлении, поэтому для неё показан итоговый промежуточный кадр PAG.</p>
+<p>Пространственные признаки усреднены до 16×16, затем RMS считается по каналам. Attention рассчитан по всем ключам для выбранных запросов изображения, доля внимания к фразе суммирует её токены. Слой s1 уже получает изменение из d4. Локальная карта сравнивает выход attention до выходной проекции на одних Q/K/V с маской и без неё. На общем латенте можно измерить мгновенное изменение скорости. По кадрам видно, как накапливаются различия вдоль собственных траекторий. Карты HTML используют 8-битное сжатие для показа; файлы измерений содержат FP16.</p></details>
+</main>
+<!--EMBED-->
+<script>
+'use strict';
+const by=id=>document.getElementById(id), read=id=>JSON.parse(by(id).textContent), catalog=read('catalog'), sel=el=>+by(el).value, option=(el,value,label)=>by(el).add(new Option(label,value));
+const controlled=Boolean(catalog[0].comparison);
+const names=Object.keys(catalog[0].methods),focus=names.includes('cfg6');
+const modelLabels={cfg:'CFG 7',cfg45:'CFG 4,5',cfg6:'CFG 6,0',pag:focus?'CFG 4,5 + PAG 1,5':'PAG 4,5'};
+const labels=names.map(m=>modelLabels[m]);
+if(!focus)labels.push('PAG · возмущённая ветвь');
+const panels=by('panels'),overview=by('overviews'),weak=names.length;
+const methodFor=i=>names[i]||'pag';
+if(controlled){
+ document.body.classList.add('three');by('controlStudy').hidden=false;
+ if(focus){
+  document.body.classList.add('focus');by('directionSummary').hidden=false;by('sixFilm').hidden=false;by('acrossScenes').hidden=false;
+  by('termIntro').textContent='Все три разности скоростей измерены на одном латенте CFG 4,5. Чем светлее область, тем сильнее изменение. Шкала RMS общая для трёх карт, всех шагов и промптов.';
+  const titles=['PAG − CFG 4,5','CFG 6,0 − CFG 4,5','PAG − CFG 6,0'];
+  document.querySelectorAll('.termGrid article').forEach((card,i)=>{
+   card.querySelector('h3').textContent=titles[i];
+   card.querySelector('canvas').setAttribute('aria-label',titles[i]);
+  });
+  option('branch',2,'PAG с возмущением · у CFG с промптом');
+  for(const key of ['cosine_with_cfg','scale_term_rms'])by('metric').querySelector('[value="'+key+'"]').remove();
+
+ }
+ const header=by('dpgAll').tHead.rows[0];header.replaceChildren();
+ const baseline=focus?'cfg6':'cfg45';
+ for(const name of ['Промпт',...labels.slice(0,names.length),'PAG 4,5 − '+labels[names.indexOf(baseline)]]){
+  const cell=document.createElement('th');cell.textContent=name;header.append(cell);
+ }
+ const table=by('dpgAll').tBodies[0];
+ for(const p of catalog){
+  const row=table.insertRow(), scores=names.map(m=>p.methods[m].dpg), gain=p.methods.pag.dpg-p.methods[baseline].dpg;
+  for(const val of [p.id,...scores.map(x=>x.toFixed(2)),(gain>0?'+':'')+gain.toFixed(2)])row.insertCell().textContent=val;
+ }
+ const title='FLUX.2 [klein] 4B · '+labels.slice(0,names.length).join(' / ');
+ document.title=title;document.querySelector('h1').textContent=title;
+}
+const signals=[
+ ['phrase0','Attention к фразе 1','Доля attention к токенам первой фразы.'],
+ ['phrase1','Attention к фразе 2','Доля attention к токенам второй фразы.'],
+ ['self','Attention к своей позиции','Вес собственного визуального токена.'],
+ ['other_image','Attention к другим позициям','Суммарный вес остальных токенов изображения. В PAG-маске на d4 и s1 он равен нулю.'],
+ ['text','Attention ко всем текстовым ключам','Включает служебные токены и позиции padding.'],
+ ['block0','Активации блока','RMS выходного вектора в каждой области.'],
+ ['block1','Изменение внутри блока','RMS разности выходных и входных признаков блока при одном шаге.'],
+ ['block2','Изменение между шагами','RMS разности выходов одного блока на текущем и предыдущем шаге.'],
+ ['branch_l2','Эффект ветви PAG','RMS разности выходов блока обычной и возмущённой ветвей PAG при одном latent.'],
+ ['isolated','Локальный эффект маски','RMS изменения выхода attention на одинаковых Q/K/V в d4 или s1.'],
+ ['latent0','Состояние latent','Пространственный RMS каналов входного latent.'],
+ ['latent1','Обновление latent','Пространственный RMS фактического шага.'],
+ ['latent2','Скорость после guidance','RMS поля скорости, переданного планировщику.'],
+ ['latent3','Добавка PAG','RMS 1,5 × (условная − возмущённая скорость) на том же входе PAG.'],
+ ['latent4','Снижение CFG 7 → 4,5 на входе PAG','RMS (4,5 − 7) × (условная − безусловная скорость) на том же входе PAG.'],
+ ['latent5','Расхождение состояний','RMS разности PAG 4,5 и CFG 7 после этого шага на своих траекториях.'],
+ ['latent6','Разность обновлений','RMS разности векторов обновления PAG 4,5 и CFG 7 на своих траекториях.']];
+const fields=signals.slice(0,5).map(x=>x[0]),layers=catalog[0].methods[names[0]].layers;
+catalog.forEach((v,i)=>option('prompt',i,v.id));layers.forEach((v,i)=>option('layer',i,v));by('layer').value=4;
+signals.filter(s=>!focus||!['latent4','latent5','latent6'].includes(s[0])).forEach(s=>option('signal',s[0],s[1]));option('head',-1,'Среднее по головам');for(let i=0;i<24;i++)option('head',i,String(i+1));
+labels.forEach((name,i)=>{const a=document.createElement('article');a.className='card';a.innerHTML='<h3></h3><div class="pair"><img class="frame"><canvas class="map"></canvas></div><small></small>';a.querySelector('h3').textContent=name;panels.append(a)});
+(focus?names:[...names,'difference']).forEach((m,i)=>{const a=document.createElement('article');a.className='card';a.innerHTML='<h3>'+(i<weak?labels[i]:'PAG · возмущённая минус обычная')+'</h3><canvas width="620" height="270" class="overview" aria-label="Слои и шаги"></canvas>';overview.append(a)});
+function prompt(){return catalog[sel('prompt')]}
+function film(p){const box=by('film');box.replaceChildren();let steps=[1,3,8,15,23,30];for(let label of ['Шаг',...steps]){let t=document.createElement('small');t.textContent=label;box.append(t)}names.forEach((m,j)=>{let b=document.createElement('b');b.textContent=labels[j];box.append(b);for(let n of steps){let btn=document.createElement('button'),im=document.createElement('img');btn.dataset.step=n;btn.setAttribute('aria-label',labels[j]+' · шаг '+n);im.src=p.methods[m].previews[n-1];im.alt='';btn.append(im);btn.onclick=()=>{by('slider').value=n;draw()};box.append(btn)}})}
+function setup(){let p=prompt();film(p);let m=Object.values(p.methods);by('storage').textContent='Для этого промпта сохранено '+(m.reduce((n,x)=>n+x.archive_bytes,0)/1048576).toFixed(1)+' МиБ измерений. Пик VRAM по PyTorch '+(Math.max(...m.map(x=>x.vram_bytes))/1073741824).toFixed(2)+' ГиБ.';by('text').textContent=p.text;by('note').textContent=p.note;by('originals').replaceChildren();names.forEach((m,i)=>{let a=document.createElement('article');a.className='orig card';a.innerHTML='<img><div><h3></h3><p></p><span></span></div>';a.children[0].src=p.methods[m].original;a.children[0].alt=labels[i]+' · исходное изображение';a.querySelector('h3').textContent=labels[i];a.querySelector('p').textContent=m==='pag'?'PAG 1,5 · d4, s1':'Без PAG · '+labels[i];a.querySelector('span').textContent='DPG '+p.methods[m].dpg.toFixed(2);by('originals').append(a)});for(let i=0;i<2;i++)by('signal').options[i].text=p.words[i];}
+const palette=[[18,25,39],[52,71,104],[37,142,136],[231,195,74],[255,243,202]];
+function color(x){let t=Math.max(0,Math.min(.99999,x))*4,i=Math.floor(t);return palette[i].map((c,k)=>Math.round(c+(palette[i+1][k]-c)*(t-i)))}
+function grid(canvas,data,max,overlay){let s=Math.sqrt(data.length);canvas.width=s;canvas.height=s;let ctx=canvas.getContext('2d'),im=ctx.createImageData(s,s);for(let j=0;j<data.length;j++){let v=max?data[j]/max:(data[j]>0?1:0);im.data.set([...color(v),overlay?Math.round(255*Math.min(.88,Math.sqrt(v))):255],j*4)}ctx.putImageData(im,0,0)}
+let cache=new Map();
+async function tensor(id,key){const ck=id+'/'+key;if(cache.has(ck))return cache.get(ck);let [sh,b64]=read(id)[key];const b=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),raw=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();const pix=sh.at(-1)*sh.at(-2),n=sh.slice(0,-2).reduce((a,b)=>a*b,1);const scales=new Float32Array(raw,0,n),vals=new Uint8Array(raw,n*4);if(vals.length!==n*pix)throw Error('Размер массива');
+let result=(ix)=>{let idx=ix.reduce((v,k,j)=>v*sh[j]+k,0),out=new Float32Array(pix);for(let i=0;i<pix;i++)out[i]=scales[idx]*(vals[idx*pix+i]/255)**2;return out};if(cache.size>7)cache.clear();cache.set(ck,result);return result}
+function chart(){let p=prompt(),step=sel('slider'),l=sel('layer');let max=Math.max(...names.flatMap(m=>p.methods[m].overview.flat()));[...document.querySelectorAll('.overview')].forEach((can,idx)=>{const values=idx<weak?p.methods[names[idx]].overview:p.methods.pag.perturb_overview;const scale=idx<weak?max:Math.max(...values.flat());let ctx=can.getContext('2d'),x0=36,y0=4,w=19,h=9;ctx.clearRect(0,0,620,270);ctx.font='10px sans-serif';for(let j=0;j<25;j++){if(j%3==0||[4,6].includes(j)){ctx.fillStyle='#192e34';ctx.fillText(layers[j],2,y0+j*h+h)}for(let i=0;i<30;i++){let rgb=color(scale?values[i][j]/scale:0);ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.fillRect(x0+i*w,y0+j*h,w,h)}}ctx.strokeStyle='white';ctx.lineWidth=2;ctx.strokeRect(x0+(step-1)*w+1,y0+l*h+1,w-2,h-2);ctx.fillStyle='#192e34';for(let i of [1,5,10,15,20,25,30])ctx.fillText(i,x0+(i-1)*w,245);ctx.fillText('RMS  0 … '+scale.toPrecision(3),x0,264);can.onclick=e=>{let b=can.getBoundingClientRect();by('slider').value=Math.max(1,Math.min(30,Math.floor(((e.clientX-b.left)*620/b.width-x0)/w)+1));by('layer').value=Math.max(0,Math.min(24,Math.floor(((e.clientY-b.top)*270/b.height-y0)/h)));if(idx===weak){by('signal').value='branch_l2';by('lockScale').checked=false;lockedMax=null}draw()}})}
+function curve(){const can=by('curve'),ctx=can.getContext('2d'),metric=by('metric').value,p=prompt(),s=sel('slider');let series=names.map(m=>p.methods[m].steps.map(x=>x[metric]));const values=series.flat().filter(Number.isFinite),min=Math.min(0,...values),max=Math.max(...values,min+1e-8),x=i=>53+i*31,y=v=>92-75*(v-min)/(max-min);ctx.clearRect(0,0,1000,115);ctx.font='12px system-ui';ctx.fillStyle='#304348';ctx.fillText(max.toPrecision(3),1,17);ctx.fillText(min.toPrecision(2),1,92);for(let i of [0,4,9,14,19,24,29])ctx.fillText(i+1,x(i)-4,111);ctx.strokeStyle='#888';ctx.beginPath();ctx.moveTo(x(s-1),5);ctx.lineTo(x(s-1),96);ctx.stroke();series.forEach((ys,j)=>{ctx.beginPath();ctx.strokeStyle=({cfg:'#26778a',cfg45:'#7561ab',cfg6:'#62803b',pag:'#b75826'})[names[j]];ctx.lineWidth=2;ys.forEach((v,i)=>{if(Number.isFinite(v)){if(!i)ctx.moveTo(x(i),y(v));else ctx.lineTo(x(i),y(v))}});ctx.stroke()});by('numbers').textContent='Шаг '+s+'   '+series.map((ys,j)=>Number.isFinite(ys[s-1])?labels[j]+'  '+ys[s-1].toPrecision(4):'').filter(Boolean).join('     ·     ');can.onclick=e=>{let b=can.getBoundingClientRect();by('slider').value=Math.max(1,Math.min(30,1+Math.round(((e.clientX-b.left)*1000/b.width-53)/31)));draw()}}
+const termPairs=[
+ ['cfg45_pag','PAG 4,5 ↔ CFG 4,5','#b75826'],
+ ['cfg45_cfg','CFG 7 ↔ CFG 4,5','#26778a'],
+ ['cfg_pag','PAG 4,5 ↔ CFG 7','#7561ab']
+];
+function directionMap(values,valid){
+ const can=by('thirdPatch'),side=Math.sqrt(values.length);
+ can.width=can.height=side;
+ const ctx=can.getContext('2d'),img=ctx.createImageData(side,side),center=[246,245,239];
+ values.forEach((v,i)=>{
+  const signed=2*v-1, endpoint=signed<0?[33,90,151]:[173,46,57], t=Math.min(1,Math.abs(signed));
+  const rgb=valid[i]<.5?[134,134,134]:center.map((c,k)=>Math.round(c+(endpoint[k]-c)*t));
+  img.data.set([...rgb,255],4*i);
+ });
+ ctx.putImageData(img,0,0);
+}
+function comparisonCurve(rows,s){
+ const metric=by('termMetric').value;
+ let curves;
+ if(metric==='terms')curves=[['Добавка PAG','#b75826',rows.map(r=>r.pag_rms)],['Добавка CFG scale','#26778a',rows.map(r=>r.scale_rms)]];
+ else if(['cosine','ratio','spatial_correlation','pag_larger_fraction'].includes(metric)){
+  const label={ratio:'PAG / CFG scale',cosine:'Косинус',spatial_correlation:'Корреляция Пирсона по 64×64 ячейкам',pag_larger_fraction:'Доля ячеек'}[metric];
+  curves=[[label,'#364d66',rows.map(r=>r[metric])]];
+ }
+ else curves=termPairs.map(([key,label,color])=>[label,color,rows.map(r=>r.pairs[key][metric])]);
+ const can=by('pairCurve'),ctx=can.getContext('2d'),isCos=['cosine','update_cos','spatial_correlation'].includes(metric);
+ const high=(isCos||metric==='pag_larger_fraction')?1:Math.max(...curves.flatMap(c=>c[2]).filter(Number.isFinite),1e-8),low=isCos?-1:0;
+ const x=i=>58+i*31.5, y=v=>103-89*(v-low)/(high-low);
+ ctx.clearRect(0,0,can.width,can.height);ctx.font='14px system-ui';ctx.fillStyle='#374d51';
+ for(const value of (isCos?[-1,0,1]:[0,high/2,high])){
+  ctx.strokeStyle='#d3dbd4';ctx.beginPath();ctx.moveTo(x(0),y(value));ctx.lineTo(x(29),y(value));ctx.stroke();
+  ctx.fillText(value.toFixed(2),2,y(value)+4);
+ }
+ for(const i of [0,4,9,14,19,24,29])ctx.fillText(String(i+1),x(i)-4,127);
+ ctx.strokeStyle='#969e93';ctx.beginPath();ctx.moveTo(x(s-1),8);ctx.lineTo(x(s-1),107);ctx.stroke();
+ const out=by('pairNumbers');out.replaceChildren();
+ curves.forEach(([label,color,ys])=>{
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();let drawing=false;ys.forEach((v,i)=>{if(!Number.isFinite(v)){drawing=false;return}if(!drawing)ctx.moveTo(x(i),y(v));else ctx.lineTo(x(i),y(v));drawing=true});ctx.stroke();
+  const el=document.createElement('span');el.textContent=label+'  '+(Number.isFinite(ys[s-1])?ys[s-1].toFixed(3):'—')+'    ';el.style.color=color;el.style.marginRight='18px';out.append(el);
+ });
+}
+const changeScale=focus?Math.max(...catalog.flatMap(p=>p.comparison.map(
+ row=>Math.max(row.max_amplitude,row.max_residual_amplitude)
+))):0;
+const decimal=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:3,maximumFractionDigits:3});
+function measurement(value){return Number.isFinite(value)?decimal.format(value):'—'}
+
+function sceneComparison(selected,step){
+ const tbody=by('sceneScores').tBodies[0];tbody.replaceChildren();
+ catalog.forEach((scene,i)=>{
+  const row=tbody.insertRow(),button=document.createElement('button'),v=scene.comparison[step-1];
+  button.textContent=scene.words[0];button.onclick=()=>{by('prompt').value=i;by('prompt').onchange()};
+  row.insertCell().append(button);
+  if(scene===selected)row.className='current';
+  for(const value of [v.pag_rms,v.scale_rms,v.residual_rms,v.cosine])row.insertCell().textContent=measurement(value);
+ });
+}
+
+async function drawComparison(p,s,v){
+ by('termSlider').value=String(s);by('termStepNo').textContent=s+' / 30';
+ const rows=p.comparison,r=rows[s-1],dataId='terms-'+p.id+'-'+s;
+ if(focus){
+  by('sixStep').value=String(s);by('sixStepNo').textContent=s+' / 30';
+  by('baseFrame').src=p.methods.cfg45.previews[s-1];by('sixFrame').src=p.methods.cfg6.previews[s-1];by('pagFrame').src=p.methods.pag.previews[s-1];
+  const maps=await tensor(dataId,'changes');if(v!==version)return;
+  const norms=[r.pag_rms,r.scale_rms,r.residual_rms];
+  document.querySelectorAll('.termGrid article').forEach((card,i)=>{
+   grid(card.querySelector('canvas'),maps([i]),changeScale,false);
+   card.querySelector('small').textContent='RMS '+measurement(norms[i]);
+  });
+  by('cosineValue').textContent=measurement(r.cosine);
+  by('termLegend').textContent='Общая шкала RMS от 0 до '+measurement(changeScale);
+  sceneComparison(p,s);
+  return;
+ }
+ comparisonCurve(rows,s);
+ const limit=Math.max(...rows.map(q=>q.max_amplitude));
+ const maps=await tensor(dataId,'terms');if(v!==version)return;
+ grid(by('pagPatch'),maps([0]),limit,false);grid(by('scalePatch'),maps([1]),limit,false);directionMap(maps([2]),maps([3]));
+ by('termLegend').textContent='Шаг '+s+' · шкала RMS 0 … '+limit.toPrecision(3)+' · RMS добавок PAG / CFG scale '+r.ratio.toFixed(2)+' · косинус по всему латенту '+r.cosine.toFixed(3);
+}
+
+let version=0,lockedMax=null,lastMax=null;
+async function draw(){let v=++version;const p=prompt(),s=sel('slider'),l=sel('layer'),key=by('signal').value,field=fields.indexOf(key),li=layers[l],sp=['d4','s1'].indexOf(li),bk=sel('branch');by('head').disabled=!(sp>=0&&field>=0);let hd=by('head').disabled?-1:sel('head');by('stepNo').textContent=s+' / 30';document.querySelectorAll('#film button').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.step===s)));by('desc').textContent=signals.find(x=>x[0]===key)[2];chart();curve();let mode=by('view').value;panels.classList.toggle('zoom',mode!=='side');by('state').textContent='Загрузка карт…';
+try{if(controlled){await drawComparison(p,s,v);if(v!==version)return}let sets=await Promise.all(labels.map(async(_,i)=>{let m=methodFor(i), b=(i===weak||(focus&&m==='pag'&&bk===2))?2:(bk===2?0:bk), id='data-'+p.id+'-'+m+'-'+s;let group,ix;
+if(field>=0){if(b===1&&field<2)return null;group=hd<0?'attn':'heads';ix=hd<0?[b,l,field]:[b,sp,hd,field]}
+else if(key.startsWith('block')){let k=+key.slice(-1);if(k===2&&s===1)return null;group='block';ix=[b,l,k]}
+else if(key.startsWith('latent')){let k=+key.slice(-1);if(i===weak||(m!=='pag'&&k>2))return null;group='latent';ix=[k]}
+else {if((focus?m!=='pag':i!==weak)||(key==='isolated'&&sp<0))return null;group=key;ix=[key==='isolated'?sp:l]}
+return (await tensor(id,group))(ix)}));if(v!==version)return;let max=Math.max(0,...sets.filter(Boolean).map(x=>x.reduce((a,b)=>Math.max(a,b),0)));lastMax=max;if(by('lockScale').checked && lockedMax!==null)max=lockedMax;by('range').textContent='0 … '+max.toPrecision(3)+(by('lockScale').checked?' · фиксировано':' · для текущего шага');
+sets.forEach((data,i)=>{let panel=panels.children[i],m=methodFor(i),url=p.methods[m].previews[s-1],frame=panel.querySelector('img'),can=panel.querySelector('canvas'),foot=panel.querySelector('small');frame.src=url;frame.alt='Оценка чистого изображения, шаг '+s;can.style.backgroundImage=mode==='overlay'&&data?'url('+url+')':'none';can.style.backgroundSize='cover';if(data){grid(can,data,max,mode==='overlay');foot.textContent=li+' · шаг '+s+' · '+Math.sqrt(data.length)+'×'+Math.sqrt(data.length)}else{can.width=can.height=64;foot.textContent='Для этого шага или ветви измерение неприменимо'}});by('state').textContent=''}catch(e){if(v===version)by('state').textContent='Ошибка чтения данных: '+e.message;console.error(e)}}
+by('sixStep').oninput=by('termSlider').oninput=e=>{by('slider').value=e.target.value;draw()};
+by('termMetric').onchange=()=>draw();
+by('lockScale').onchange=()=>{lockedMax=by('lockScale').checked?lastMax:null;draw()};by('prompt').onchange=()=>{by('lockScale').checked=false;lockedMax=null;setup();draw()};['layer','head','branch','signal','view','metric'].forEach(id=>by(id).onchange=()=>{if(id==='signal'){by('lockScale').checked=false;lockedMax=null}draw()});by('slider').oninput=draw;for(let [id,d] of [['prev',-1],['next',1]])by(id).onclick=()=>{by('slider').value=Math.max(1,Math.min(30,sel('slider')+d));draw()};setup();draw();
+</script></html>

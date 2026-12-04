@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+import os
 from pathlib import Path
 from unittest.mock import patch
 
@@ -42,6 +43,53 @@ class DuplicateBench:
 
 
 class RunTests(unittest.TestCase):
+    def test_tiif_requires_judge_and_fingerprints_its_path(self):
+        config = Path(__file__).parents[2] / "configs" / "flux2_klein_base" / "cfg.yaml"
+        request = RunRequest("flux2_klein_base", "cfg", "off", "tiif")
+        with patch.dict(os.environ, {"TIIF_JUDGE": ""}):
+            with self.assertRaisesRegex(ValueError, "TIIF_JUDGE"):
+                resolve(request)
+
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "cfgbench.runs.get_benchmark", return_value=Bench()
+        ), patch("cfgbench.runs.method_config_path", return_value=config), patch(
+            "cfgbench.runs.load_method_params", return_value={"num_inference_steps": 30}
+        ):
+            first_path = Path(tmp) / "judge_1"
+            second_path = Path(tmp) / "judge_2"
+            first_path.mkdir()
+            second_path.mkdir()
+            with patch.dict(os.environ, {"TIIF_JUDGE": str(first_path)}):
+                from cfgbench.runs import create
+
+                _, data, _ = create(request, tmp)
+                first = data["fingerprint"]
+                self.assertEqual(data["tiif_judge"], str(first_path.resolve()))
+            with patch.dict(os.environ, {"TIIF_JUDGE": str(second_path)}):
+                _, changed, _ = resolve(request)
+        self.assertNotEqual(first, changed)
+
+    def test_sana_run_uses_its_pipeline_and_checkpoint(self):
+        config = Path(__file__).parents[2] / "configs" / "sana" / "cfg.yaml"
+        request = RunRequest("sana", "cfg", "off", "geneval")
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(
+            os.environ, {"SANA_PATH": "/models/sana"}
+        ), patch("cfgbench.runs.get_benchmark", return_value=Bench()), patch(
+            "cfgbench.runs.method_config_path", return_value=config
+        ), patch("cfgbench.runs.load_method_params", return_value={"num_inference_steps": 20}):
+            from cfgbench.runs import create
+
+            _, data, _ = create(request, tmp)
+        self.assertEqual(data["model_config"]["pipeline"], "pipelines.sana.cfg")
+        self.assertEqual(data["model_config"]["pretrained"], "/models/sana")
+        self.assertNotIn("attend", data["model_config"]["generation_params"])
+
+    def test_sana_rejects_flux_only_modes_and_methods(self):
+        with self.assertRaisesRegex(ValueError, "attend=off"):
+            resolve(RunRequest("sana", "cfg", "latent", "geneval"))
+        with self.assertRaisesRegex(ValueError, "not available for sana"):
+            resolve(RunRequest("sana", "apg_joint_c025", "off", "geneval"))
+
     def test_no_cfg_rejects_role_modes(self):
         with self.assertRaisesRegex(ValueError, "no_cfg supports"):
             resolve(RunRequest("flux2_klein_base", "no_cfg", "positive", "geneval"))

@@ -22,8 +22,10 @@ def _register_defaults() -> None:
     from .geneval import GenEvalAdapter
     from .oneig import OneIGAdapter
     from .custom import CustomAdapter
+    from .tiif import TIIFAdapter
 
-    for adapter in (GenEvalAdapter(), OneIGAdapter(), DPGAdapter(), CustomAdapter()):
+    for adapter in (GenEvalAdapter(), OneIGAdapter(), DPGAdapter(), CustomAdapter(),
+                    TIIFAdapter()):
         register(adapter)
 
 

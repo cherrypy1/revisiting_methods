@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,7 +7,7 @@ from unittest.mock import patch
 from cfgbench.benchmarks.base import PromptSpec
 from cfgbench.core.layout import CampaignPaths, ItemRef, build_sidecar, read_json, write_json_atomic
 from cfgbench.core.shard import Shard
-from cfgbench.core.worker import _run_eval
+from cfgbench.core.worker import _check_tiif_judge, _run_eval
 
 
 PNG = bytes.fromhex(
@@ -35,6 +36,24 @@ class Log:
 
 
 class WorkerTests(unittest.TestCase):
+    def test_tiif_worker_requires_recorded_judge(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            judge = root / "judge"
+            judge.mkdir()
+            run_path = root / "run.json"
+            write_json_atomic(run_path, {"tiif_judge": str(judge.resolve())})
+            shard = Shard("sana", "cfg", "tiif", "eval", [], tmp,
+                          run_config=str(run_path))
+            with patch.dict(os.environ, {"TIIF_JUDGE": str(judge)}):
+                _check_tiif_judge(shard)
+            with patch.dict(os.environ, {"TIIF_JUDGE": str(root / "other")}):
+                with self.assertRaisesRegex(RuntimeError, "run.json"):
+                    _check_tiif_judge(shard)
+            shard.bench = "geneval"
+            with patch.dict(os.environ, {"TIIF_JUDGE": ""}):
+                _check_tiif_judge(shard)
+
     def test_resumed_validation_summarizes_old_and_new_metrics(self):
         with tempfile.TemporaryDirectory() as tmp:
             paths = CampaignPaths(Path(tmp)).ensure()

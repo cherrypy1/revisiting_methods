@@ -1,0 +1,504 @@
+{
+  "plan_sha256": "63f89237092fb14a5fdaeeab2ea8dafc66abbfdb05bbfe6ed56c38342d95d891",
+  "prompt_manifest_sha256": "2db8634aa3b1230fa56cd35a62532bd035927303d4a4d6fc55e2b19af456c87f",
+  "jobs": [
+    {
+      "method": "cfg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "method": "cfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376483"
+    },
+    {
+      "method": "cfg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.9,
+        "method": "cfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376484"
+    },
+    {
+      "method": "cfg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 9.1,
+        "method": "cfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376485"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.2,
+        "method": "cfgpp",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376486"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 0.84,
+        "method": "cfgpp",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376487"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.56,
+        "method": "cfgpp",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376488"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "method": "cfg0s",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376489"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.9,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "method": "cfg0s",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376490"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 9.1,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "method": "cfg0s",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376491"
+    },
+    {
+      "method": "apg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 10.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "method": "apg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376492"
+    },
+    {
+      "method": "apg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "method": "apg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376493"
+    },
+    {
+      "method": "apg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 13.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "method": "apg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376494"
+    },
+    {
+      "method": "tcfg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 12.0,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "method": "tcfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376495"
+    },
+    {
+      "method": "tcfg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 8.4,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "method": "tcfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376496"
+    },
+    {
+      "method": "tcfg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 15.6,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "method": "tcfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376497"
+    },
+    {
+      "method": "pag",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.5,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "method": "pag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376498"
+    },
+    {
+      "method": "pag",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.15,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "method": "pag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376499"
+    },
+    {
+      "method": "pag",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.85,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "method": "pag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376500"
+    },
+    {
+      "method": "sag",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.0,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "method": "sag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376501"
+    },
+    {
+      "method": "sag",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.5,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "method": "sag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376502"
+    },
+    {
+      "method": "sag",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 6.5,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "method": "sag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376503"
+    },
+    {
+      "method": "seg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "method": "seg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376504"
+    },
+    {
+      "method": "seg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 2.8,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "method": "seg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376505"
+    },
+    {
+      "method": "seg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.2,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "method": "seg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376506"
+    },
+    {
+      "method": "oseg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "method": "oseg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376507"
+    },
+    {
+      "method": "oseg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 2.8,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "method": "oseg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376508"
+    },
+    {
+      "method": "oseg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.2,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "method": "oseg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376509"
+    }
+  ]
+}

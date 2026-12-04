@@ -1,0 +1,560 @@
+{
+  "model_id": "black-forest-labs/FLUX.2-klein-base-4B",
+  "model_path": "/home/assergievskii/.cache/huggingface/hub/models--black-forest-labs--FLUX.2-klein-base-4B/snapshots/a3b4f4849157f664bdbc776fd7453c2783562f4d",
+  "torch_dtype": "float16",
+  "seed": 0,
+  "prompt_manifest_sha256": "2db8634aa3b1230fa56cd35a62532bd035927303d4a4d6fc55e2b19af456c87f",
+  "prompt_ids": [
+    "partiprompts285",
+    "partiprompts6",
+    "173",
+    "localized19",
+    "whoops29",
+    "vrd18",
+    "partiprompts321",
+    "partiprompts134",
+    "stanford37",
+    "partiprompts235",
+    "diffusiondb16",
+    "whoops16",
+    "87",
+    "midjourney6",
+    "88",
+    "274",
+    "drawtext4",
+    "COCOval2014000000014635",
+    "partiprompts147",
+    "281",
+    "235",
+    "partiprompts184",
+    "stanford28",
+    "285",
+    "partiprompts227",
+    "partiprompts85",
+    "partiprompts158",
+    "countbench26",
+    "posescript1",
+    "localized21",
+    "213",
+    "123",
+    "271",
+    "partiprompts31",
+    "10",
+    "vrd31",
+    "partiprompts19",
+    "drawtext27",
+    "partiprompts175",
+    "214",
+    "COCOval2014000000537211",
+    "diffusiondb22",
+    "drawtext17",
+    "92",
+    "posescript2",
+    "267",
+    "247",
+    "partiprompts165",
+    "whoops22",
+    "vrd24",
+    "30",
+    "partiprompts130",
+    "partiprompts111",
+    "6",
+    "partiprompts189",
+    "countbench24",
+    "partiprompts105",
+    "posescript14",
+    "268",
+    "partiprompts16",
+    "drawtext23",
+    "partiprompts11",
+    "COCOval2014000000424349",
+    "COCOval2014000000509270",
+    "COCOval2014000000465130",
+    "16",
+    "localized20",
+    "stanford36",
+    "226",
+    "264",
+    "7",
+    "COCOval2014000000055053",
+    "170",
+    "partiprompts297",
+    "midjourney3",
+    "drawtext11",
+    "diffusiondb1",
+    "partiprompts57",
+    "midjourney29",
+    "posescript24",
+    "vrd3",
+    "partiprompts233",
+    "250",
+    "partiprompts173",
+    "42",
+    "vrd19",
+    "partiprompts193",
+    "COCOval2014000000516248",
+    "drawtext25",
+    "128",
+    "midjourney21",
+    "45",
+    "diffusiondb2",
+    "partiprompts260",
+    "COCOval2014000000284772",
+    "partiprompts7",
+    "COCOval2014000000010363",
+    "diffusiondb17",
+    "182",
+    "147"
+  ],
+  "source_sha256": {
+    "pipelines/flux2_klein_base/cfg.py": "245b2e575f88796f8b65308ae5711ee032f7108844282cd1bbf3c9f554d45b6b",
+    "pipelines/flux2_klein_base/cfgpp.py": "cae924d44d46316f69c1f084ba679b628b4abcf8bddfe4960f84cf9fd2d71752",
+    "pipelines/flux2_klein_base/cfg0s.py": "9b8917929cc83a6db31d4b0e31cfe0d637f74970aef524b12633cfefd85f248b",
+    "pipelines/flux2_klein_base/apg.py": "163da8f449bf0a7545c50dbbfab9920a0355557b2c1df57a0701f43903b6a229",
+    "pipelines/flux2_klein_base/tcfg.py": "985780cc870232bb0e8224ce17d6d3751399f2b4c8e9a9573c6f25432a611091",
+    "pipelines/flux2_klein_base/pag.py": "8c0a6f28f5c6cc09c373b74ffc1b20a1482fef7ebd9e4d175820e2c65455f2e2",
+    "pipelines/flux2_klein_base/sag.py": "aceda8e7f25ea2d1f7b89f60dbf6b36b29e8f609410deb039a680d14866151fc",
+    "pipelines/flux2_klein_base/seg.py": "f3c853aeb25c5301565bc83566ef842e4019289f7a5ee503734bd950b9764ca0",
+    "pipelines/flux2_klein_base/oseg.py": "4486c8815e5d22feb9320530ce56d0cd7cc67dd430228cd51d3a4fed2acae085",
+    "cfgbench/models/diffusers_adapter.py": "42f1ff221adf943d46224ef95135d60d36731d1b4fcd4094f9cdcaee6470edc4",
+    "cfgbench/models/base.py": "12fae93384bdb5a484902b5775f4b24a41a283b477e560b93a51a44ed2b1a488",
+    "cfgbench/models/registry.py": "14a7c1c0e3e29789073f0eb761664a472d84bfd90137415504711b5ca5853a47",
+    "cfgbench/benchmarks/dpg.py": "9d0a9f7cfe4a4a88b759745f139f338374aba8a3881c67e9ead192608df7ac84",
+    "cfgbench/benchmarks/dpg_runner.py": "67ecb7b7233af9647e6566904b2cb456d2a95e4f946c1ab8794fa92c9433c917",
+    "cfgbench/benchmarks/_util.py": "19454ace24693cd06226e08a4b75084291ee99dfedffdabe57aefe8c87d9cd64",
+    "cfgbench/benchmarks/base.py": "faf48d92026c3a8b52913ab715f75d17ba97126411e14593fd0d1bf42cdcdca0",
+    "tools/flux_dpg100_individual.py": "72ac31189d1327c705e74188c2a8a1fdca9e6a42b5084d31cbb3a7d8d5d8f413",
+    "tools/flux_dpg100_individual.sbatch": "8f343a43eb325c3b7b5c0b2c6d252cc80049a80dff5346b234a6ad845cc7796e",
+    "tools/sana_dpg100.py": "368c1451c358d56957f9022b8b29f23ac266dc7948f98dfb7bef6773ed44ea07",
+    "tools/sana_ofat.py": "16a1a5041bf12d4d542e2d8aa11fef2c40ab8d21e591fe6ea88b154ed601793b",
+    "tools/sana_ofat_prompts.py": "7554ba189c3b275f36c113798f051ab5c600e673c241e7cdbb346cf076e95714",
+    "configs/flux2_klein_base/cfg.yaml": "42fe89ca50c5bd16b300e2cb9a39ba3588319b6c83080d23c52ca9c1fcdb5450",
+    "configs/flux2_klein_base/cfgpp.yaml": "c35e76b7c7181aa2f989b8debcab773f3aeae6e5f6f757acc3d368d627a38457",
+    "configs/flux2_klein_base/cfg0s.yaml": "1fcdfa4c66775a8243a78caa491a5b951e0d29c07f51896352c29fc0e61b3d7e",
+    "configs/flux2_klein_base/apg.yaml": "889600188f5fb073961ad152d9a57a61b4ef6b77068c2d27dac148dc916a9295",
+    "configs/flux2_klein_base/tcfg.yaml": "b74c581007bd8617800b19efcc93310fa1fa2680773fc8a5875c65b949372609",
+    "configs/flux2_klein_base/pag.yaml": "96a12a0daf51f6e54aca43fc8c9808228018adcead64c6d63da4b5eed7bfcc4d",
+    "configs/flux2_klein_base/sag.yaml": "2d0cfbbe1c38c38c0284dba49ad0af5123f115bcd3219ebd00466c328d895a52",
+    "configs/flux2_klein_base/seg_sigma10.yaml": "833dd8b3d5a5844ccddb6ca3ca8fde7fc7fd1043e3f65ce43598f8e9a16fe2ed",
+    "configs/flux2_klein_base/oseg.yaml": "c46b6f3c636bdb497badd4bba2718611ce029eb0d661e6630cb272414b3d5123"
+  },
+  "runs": [
+    {
+      "method": "cfg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.cfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.cfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.25,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.cfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 8.75,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfgpp",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.cfgpp",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.2,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfgpp",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.cfgpp",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 0.9,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfgpp",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.cfgpp",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.5,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg0s",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.cfg0s",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg0s",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.cfg0s",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.25,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "cfg0s",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.cfg0s",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 8.75,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "apg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.apg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 10.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "apg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.apg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.5,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "apg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.apg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 12.5,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "tcfg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.tcfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 12.0,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "tcfg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.tcfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 9.0,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "tcfg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.tcfg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 15.0,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "pag",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.pag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.5,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "pag",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.pag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.375,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "pag",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.pag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.625,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "sag",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.sag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.0,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "sag",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.sag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.75,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "sag",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.sag",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 6.25,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "seg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.seg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "seg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.seg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.0,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "seg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.seg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.0,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "oseg",
+      "variant": "current",
+      "pipeline": "pipelines.flux2_klein_base.oseg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "oseg",
+      "variant": "minus25",
+      "pipeline": "pipelines.flux2_klein_base.oseg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.0,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    },
+    {
+      "method": "oseg",
+      "variant": "plus25",
+      "pipeline": "pipelines.flux2_klein_base.oseg",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.0,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "height": 1024,
+        "width": 1024,
+        "max_sequence_length": 512
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "prompt_manifest_sha256": "37628f497f020865e67177cf39798170cb8ff9b23ad8d557e5519227953ab818",
+  "jobs": [
+    {
+      "case": "A",
+      "job_id": "4376245",
+      "settings": {
+        "guidance_scale": 3.0,
+        "params": {
+          "ptb_scale": 0.25,
+          "applied_layers": [
+            10
+          ]
+        }
+      }
+    },
+    {
+      "case": "B",
+      "job_id": "4376246",
+      "settings": {
+        "guidance_scale": 3.0,
+        "params": {
+          "ptb_scale": 0.5,
+          "applied_layers": [
+            10
+          ]
+        }
+      }
+    },
+    {
+      "case": "C",
+      "job_id": "4376247",
+      "settings": {
+        "guidance_scale": 3.0,
+        "params": {
+          "ptb_scale": 0.5,
+          "applied_layers": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "case": "D",
+      "job_id": "4376248",
+      "settings": {
+        "guidance_scale": 3.0,
+        "params": {
+          "ptb_scale": 1.0,
+          "applied_layers": [
+            8
+          ]
+        }
+      }
+    },
+    {
+      "case": "E",
+      "job_id": "4376249",
+      "settings": {
+        "guidance_scale": 3.0,
+        "params": {
+          "ptb_scale": 0.5,
+          "applied_layers": [
+            4
+          ]
+        }
+      }
+    },
+    {
+      "case": "F",
+      "job_id": "4376250",
+      "settings": {
+        "guidance_scale": 3.0,
+        "params": {
+          "ptb_scale": 0.5,
+          "applied_layers": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "case": "G",
+      "job_id": "4376251",
+      "settings": {
+        "guidance_scale": 4.5,
+        "params": {
+          "ptb_scale": 0.5,
+          "applied_layers": [
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

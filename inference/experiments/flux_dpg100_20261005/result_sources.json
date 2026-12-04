@@ -1,0 +1,544 @@
+{
+  "prompt_manifest_sha256": "2db8634aa3b1230fa56cd35a62532bd035927303d4a4d6fc55e2b19af456c87f",
+  "runs": [
+    {
+      "method": "cfg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "method": "cfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376483",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/cfg/current"
+    },
+    {
+      "method": "cfg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.9,
+        "method": "cfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376484",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/cfg/minus30"
+    },
+    {
+      "method": "cfg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 9.1,
+        "method": "cfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376485",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/cfg/plus30"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.2,
+        "method": "cfgpp",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376486",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/cfgpp/current"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 0.84,
+        "method": "cfgpp",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376487",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/cfgpp/minus30"
+    },
+    {
+      "method": "cfgpp",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 1.56,
+        "method": "cfgpp",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376488",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/cfgpp/plus30"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "method": "cfg0s",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376489",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/cfg0s/current"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.9,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "method": "cfg0s",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376490",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/cfg0s/minus30"
+    },
+    {
+      "method": "cfg0s",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 9.1,
+        "use_cfg_zero_star": true,
+        "use_zero_init": true,
+        "zero_steps": 2,
+        "method": "cfg0s",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376491",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/cfg0s/plus30"
+    },
+    {
+      "method": "apg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 10.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "method": "apg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376492",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/apg/current"
+    },
+    {
+      "method": "apg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 7.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "method": "apg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376493",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/apg/minus30"
+    },
+    {
+      "method": "apg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 13.0,
+        "use_apg": true,
+        "apg_eta": 0.0,
+        "apg_step_radius": 0.0,
+        "apg_momentum": -0.5,
+        "method": "apg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376494",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/apg/plus30"
+    },
+    {
+      "method": "tcfg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 12.0,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "method": "tcfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376495",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/tcfg/current"
+    },
+    {
+      "method": "tcfg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 8.4,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "method": "tcfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376496",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/tcfg/minus30"
+    },
+    {
+      "method": "tcfg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 15.6,
+        "use_tcfg": true,
+        "tcfg_rank": 1,
+        "method": "tcfg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4376497",
+      "output_directory": "/home/assergievskii/inference_flux/outputs/flux_dpg100_20261005/tcfg/plus30"
+    },
+    {
+      "method": "pag",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.5,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "method": "pag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377132",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/pag/current"
+    },
+    {
+      "method": "pag",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.15,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "method": "pag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377133",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/pag/minus30"
+    },
+    {
+      "method": "pag",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.85,
+        "pag_scale": 1.5,
+        "pag_applied_layers": [
+          "d4",
+          "s1"
+        ],
+        "method": "pag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377134",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/pag/plus30"
+    },
+    {
+      "method": "sag",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.0,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "method": "sag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377135",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/sag/current"
+    },
+    {
+      "method": "sag",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 3.5,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "method": "sag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377136",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/sag/minus30"
+    },
+    {
+      "method": "sag",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 6.5,
+        "sag_scale": 0.4,
+        "sag_blur_sigma": 3.0,
+        "sag_applied_layers": [
+          "d0"
+        ],
+        "method": "sag",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377137",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/sag/plus30"
+    },
+    {
+      "method": "seg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "method": "seg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377138",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/seg/current"
+    },
+    {
+      "method": "seg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 2.8,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "method": "seg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377139",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/seg/minus30"
+    },
+    {
+      "method": "seg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.2,
+        "seg_scale": 2.0,
+        "seg_blur_sigma": 10.0,
+        "seg_applied_layers": [
+          "d4",
+          "s2"
+        ],
+        "method": "seg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377140",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/seg/plus30"
+    },
+    {
+      "method": "oseg",
+      "variant": "current",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 4.0,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "method": "oseg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377141",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/oseg/current"
+    },
+    {
+      "method": "oseg",
+      "variant": "minus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 2.8,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "method": "oseg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377142",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/oseg/minus30"
+    },
+    {
+      "method": "oseg",
+      "variant": "plus30",
+      "settings": {
+        "num_inference_steps": 30,
+        "guidance_scale": 5.2,
+        "seg_scale": 0.0,
+        "oseg_scale": 0.75,
+        "seg_blur_sigma": 5.0,
+        "seg_applied_layers": [
+          "s2"
+        ],
+        "method": "oseg",
+        "attend": "off",
+        "height": 1024,
+        "width": 1024,
+        "negative_prompt": "",
+        "max_sequence_length": 512
+      },
+      "job_id": "4377143",
+      "output_directory": "/home/assergievskii/inference_flux_attention_fix/outputs/flux_dpg100_20261005_attention_fix/oseg/plus30"
+    }
+  ],
+  "invalid_original_job_ids": [
+    "4376498",
+    "4376499",
+    "4376500",
+    "4376501",
+    "4376502",
+    "4376503",
+    "4376504",
+    "4376505",
+    "4376506",
+    "4376507",
+    "4376508",
+    "4376509"
+  ]
+}

@@ -321,21 +321,27 @@ class Flux2KleinComposablePipeline(Flux2KleinPipeline):
         method_attention = dict(base_attention)
         if method == "pag":
             method_attention.update(
-                pag_image_seq_len=latents.shape[1], pag_text_seq_len=text_ids.shape[1]
+                guidance_kwargs=dict(
+                    pag_image_seq_len=latents.shape[1], pag_text_seq_len=text_ids.shape[1]
+                )
             )
         elif method in {"seg", "oseg"}:
             method_attention.update(
-                seg_image_height=map_size[0],
-                seg_image_width=map_size[1],
-                seg_image_seq_len=latents.shape[1],
-                seg_text_seq_len=text_ids.shape[1],
+                guidance_kwargs=dict(
+                    seg_image_height=map_size[0],
+                    seg_image_width=map_size[1],
+                    seg_image_seq_len=latents.shape[1],
+                    seg_text_seq_len=text_ids.shape[1],
+                )
             )
         elif method == "sag":
             method_attention.update(
-                sag_image_height=map_size[0],
-                sag_image_width=map_size[1],
-                sag_image_seq_len=latents.shape[1],
-                sag_text_seq_len=text_ids.shape[1],
+                guidance_kwargs=dict(
+                    sag_image_height=map_size[0],
+                    sag_image_width=map_size[1],
+                    sag_image_seq_len=latents.shape[1],
+                    sag_text_seq_len=text_ids.shape[1],
+                )
             )
 
         sigmas = (

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -38,9 +39,11 @@ METHODS = [
     *HYBRID_METHODS,
 ]
 ATTEND_MODES = ["off", "latent", "positive", "negative"]
-BENCHMARKS = ["geneval", "oneig", "dpg", "custom"]
+BENCHMARKS = ["geneval", "oneig", "dpg", "tiif", "custom"]
 SEG_CONFIG = "seg_sigma10"
 MODEL_ID = "black-forest-labs/FLUX.2-klein-base-4B"
+SANA_METHODS = METHODS[:10]
+MODELS = ["flux2_klein_base", "sana"]
 
 
 @dataclass
@@ -64,15 +67,18 @@ def _json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
-def _source_hash():
-    root = REPO_ROOT / "pipelines" / "flux2_klein_base"
-    files = [
-        root / "cfg.py",
-        root / "pipeline.py",
-        root / "attend.py",
-        root / "conform.py",
-    ]
-    files += sorted((root / "guidance").glob("*.py"))
+def _source_hash(model="flux2_klein_base"):
+    root = REPO_ROOT / "pipelines" / model
+    if model == "flux2_klein_base":
+        files = [
+            root / "cfg.py",
+            root / "pipeline.py",
+            root / "attend.py",
+            root / "conform.py",
+        ]
+        files += sorted((root / "guidance").glob("*.py"))
+    else:
+        files = sorted(root.glob("*.py"))
     digest = hashlib.sha256()
     for path in files:
         digest.update(str(path.relative_to(REPO_ROOT)).encode())
@@ -81,7 +87,7 @@ def _source_hash():
 
 
 def _method_config(model, method):
-    name = SEG_CONFIG if method == "seg" else method
+    name = SEG_CONFIG if model == "flux2_klein_base" and method == "seg" else method
     path = method_config_path(model, name)
     if path is None:
         raise FileNotFoundError(f"no config for {model}/{method}")
@@ -209,12 +215,16 @@ def _subjects(path):
 
 
 def resolve(request):
-    if request.model != "flux2_klein_base":
-        raise ValueError("the unified pipeline currently supports only flux2_klein_base")
+    if request.model not in MODELS:
+        raise ValueError(f"unknown model {request.model!r}")
     if request.method not in METHODS:
         raise ValueError(f"unknown method {request.method!r}")
+    if request.model == "sana" and request.method not in SANA_METHODS:
+        raise ValueError(f"method {request.method!r} is not available for sana")
     if request.attend not in ATTEND_MODES:
         raise ValueError(f"unknown attend mode {request.attend!r}")
+    if request.model == "sana" and request.attend != "off":
+        raise ValueError("sana supports only attend=off")
     if request.method == "no_cfg" and request.attend not in {"off", "latent"}:
         raise ValueError("no_cfg supports only attend=off and attend=latent")
     if request.method in HYBRID_METHODS and request.attend != "latent":
@@ -233,8 +243,21 @@ def resolve(request):
         raise ValueError("limit must be positive")
     if request.prompt_ids is not None and not request.prompt_ids:
         raise ValueError("prompt_ids must not be empty")
+    judge_path = None
+    if request.benchmark == "tiif":
+        judge = os.environ.get("TIIF_JUDGE")
+        if not judge:
+            raise ValueError("TIIF_JUDGE must point to local Qwen2.5-VL-7B-Instruct weights")
+        judge_path = str(Path(judge).expanduser().resolve())
     path, params = _method_config(request.model, request.method)
-    params["attend"] = request.attend
+    if request.model == "flux2_klein_base":
+        params["attend"] = request.attend
+        model_id = MODEL_ID
+    else:
+        model_path = os.environ.get("SANA_PATH")
+        if not model_path:
+            raise ValueError("SANA_PATH must point to the local SANA diffusers checkpoint")
+        model_id = str(Path(model_path).expanduser().resolve())
     prompts = _prompts(request)
     subjects = _subjects(request.subjects_path)
     request_data = asdict(request)
@@ -242,7 +265,7 @@ def resolve(request):
     request_data.pop("prompt_file", None)
     resolved = {
         "request": request_data,
-        "model_id": MODEL_ID,
+        "model_id": model_id,
         "method_config": {
             "path": str(path.relative_to(REPO_ROOT)),
             "generation_params": params,
@@ -261,8 +284,10 @@ def resolve(request):
             hashlib.sha256(Path(request.prompt_file).expanduser().read_bytes()).hexdigest()
             if request.benchmark == "custom" else None
         ),
-        "source": _source_hash(),
+        "source": _source_hash(request.model),
     }
+    if judge_path:
+        resolved["tiif_judge"] = judge_path
     fingerprint = hashlib.sha256(_json(resolved).encode()).hexdigest()[:16]
     return resolved, fingerprint, prompts
 
@@ -272,8 +297,13 @@ def create(request, output_root=None):
     base = Path(output_root).expanduser() if output_root else REPO_ROOT / "outputs" / "runs"
     root = base / request.model / request.benchmark / request.method / request.attend / fingerprint
     paths = CampaignPaths(root)
+    pipeline = (
+        "pipelines.flux2_klein_base.pipeline"
+        if request.model == "flux2_klein_base"
+        else f"pipelines.sana.{request.method}"
+    )
     model_config = {
-        "pipeline": "pipelines.flux2_klein_base.pipeline",
+        "pipeline": pipeline,
         "pretrained": resolved["model_id"],
         "generation_params": resolved["method_config"]["generation_params"],
     }
@@ -288,6 +318,8 @@ def create(request, output_root=None):
         "prompt_manifest_hash": resolved.get("prompt_manifest_hash"),
         "source_hash": resolved["source"],
     }
+    if request.benchmark == "tiif":
+        data["tiif_judge"] = resolved["tiif_judge"]
     if paths.run_config.is_file():
         old = read_json(paths.run_config)
         if old and old.get("fingerprint") != fingerprint:

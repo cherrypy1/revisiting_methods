@@ -182,6 +182,8 @@ def load_pipeline(pipeline_spec: Any, device, pretrained=None):
         factory = getattr(module, "pipeline", None)
         if factory is None:
             raise ValueError(f"Module {pipeline_spec!r} has no `pipeline()` factory")
+        if pipeline_spec.startswith("pipelines.sana."):
+            return factory(device, pretrained=pretrained)
         return factory(device)
 
     # dict form: diffusers class + pretrained id

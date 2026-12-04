@@ -20,5 +20,5 @@ def get_model(name: str) -> ModelAdapter:
 # --- default registrations (one generic diffusers adapter per model) ---
 from .diffusers_adapter import DiffusersModelAdapter  # noqa: E402
 
-for _name in ("sd35", "cosmos2", "flux2_klein_base"):
+for _name in ("sd35", "cosmos2", "flux2_klein_base", "sana"):
     register(DiffusersModelAdapter(_name))

@@ -1,0 +1,19 @@
+{
+  "job_ids": [
+    "4377132",
+    "4377133",
+    "4377134",
+    "4377135",
+    "4377136",
+    "4377137",
+    "4377138",
+    "4377139",
+    "4377140",
+    "4377141",
+    "4377142",
+    "4377143"
+  ],
+  "state": "CANCELLED",
+  "old_code_root": "/home/assergievskii/inference_flux_attention_fix/",
+  "outputs_and_logs_preserved": true
+}

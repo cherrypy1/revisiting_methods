@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Абляция компонент PAG</title>
+<style>
+:root{color-scheme:light;--ink:#193236;--dim:#4d6265;--rule:#c7d2ca;--paper:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:var(--ink);font:16px/1.44 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(1360px,95%);margin:26px auto 50px}
+header{border-bottom:1px solid var(--rule);padding-bottom:12px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04;margin:0}h1{font-size:clamp(34px,4vw,48px)}h2{font-size:clamp(24px,3vw,31px);margin:20px 0 8px}p{margin:8px 0}.dim,small{color:var(--dim)}.bar{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:17px 0}label{display:grid;gap:4px;color:var(--dim);font-size:14px}.time{flex:1;min-width:190px}.buttons{display:flex;gap:6px;align-items:center}select,button{padding:6px 12px;border:1px solid #90a49c;background:var(--paper);color:var(--ink);font:inherit;border-radius:4px;cursor:pointer}button:disabled{opacity:.45}input{accent-color:#196f73;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card{padding:9px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;min-width:0}.card img{width:100%;aspect-ratio:1;object-fit:contain;display:block}.card h3{margin:0 0 7px;font-size:16px}.card small{display:block;min-height:20px;margin-top:3px}
+#note{margin:13px 0;padding-left:13px;border-left:3px solid #267571}.fold{margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}.fold summary{cursor:pointer}.fold img{display:block;width:100%;height:auto;margin:8px 0}.method{max-width:970px}.method li{margin:5px 0}.fold p{max-width:1100px}.figureTitle{font-weight:600}.measure{font-variant-numeric:tabular-nums}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #19736e;outline-offset:3px}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:425px){.bar{gap:7px}.card{padding:4px}.card h3{font-size:14px}.cards{gap:5px}main{width:96%;margin-top:15px}}
+</style></head><body><main>
+<header><h1>Что меняют компоненты PAG</h1><p class="dim">FLUX.2 [klein] 4B · CFG 4,5 · PAG 1,5 · 30 шагов · seed 0</p></header>
+<div class="bar"><label>Сцена<select id="scene"></select></label><label>Сила изолированной компоненты<select id="mode"><option value="native">Естественная</option><option value="matched">Одинаковый RMS</option></select></label>
+<div class="buttons"><button id="prev" aria-label="Предыдущий кадр">←</button><button id="play">Пуск</button><button id="next" aria-label="Следующий кадр">→</button></div>
+<label class="time"><span id="stepText"></span><input type="range" id="step" min="1" max="31" value="31"></label></div>
+<p class="dim" id="protocol"></p><div class="cards" id="cards"></div><p id="note"></p>
+<details class="fold"><summary>Все шесть финалов для обеих сцен</summary><img id="all" alt="12 финальных изображений двух сцен и шести конфигураций"></details>
+<h2>Attention по шагам</h2>
+<details class="fold"><summary>Лодки · цвет и attention к слову yellow на шагах 6–9</summary><img id="boat" alt="Лодки, два фиксированных участка и отношение внимания к yellow"><p id="boatNote"></p></details>
+<details class="fold"><summary>Кот · gray cat, roof, блоки d4 → s0 → s1 → s2 и поперечная поправка</summary><img id="cat" alt="Карты слов и распространения изменения после маски"><p id="catNote"></p></details>
+<details class="fold method"><summary>Как устроен эксперимент</summary>
+<p>На каждом шаге и на собственном состоянии каждого прогона модель вычисляет три скорости: условную c, безусловную u и условную с маской w. Поправки равны C = 4,5(c − u) и P = 1,5(c − w). Полный PAG передаёт планировщику u + C + P.</p>
+<ul><li>Вдоль CFG: добавляем к u + C проекцию P на C, один коэффициент на весь латент.</li><li>Поперёк CFG: добавляем остаток после вычитания проекции.</li><li>Одинаковый RMS: на каждом шаге масштабируем выбранную компоненту до RMS полного P, заранее записанного на этом же шаге исходного PAG для данного промпта. Этот график RMS общий для двух направлений.</li></ul>
+<p>Промежуточный кадр — декодированная оценка готового изображения на выбранном шаге. «Итог» показывает финальное изображение. Начальный шум и расписание шагов для всех вариантов одинаковы. Контрольные CFG и полный PAG прошли сверку с архивом по всем 30 обновлениям и конечным пикселям. Выводы относятся к двум выбранным сценам при одном seed.</p>
+</details></main>
+<!--DATA-->
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('experiment').textContent), $=id=>document.getElementById(id);
+data.scenes.forEach((s,i)=>$('scene').add(new Option(s.name,i)));
+$('scene').value=String(data.scenes.findIndex(s=>s.id==='16'));
+for(let i=0;i<4;i++){const c=document.createElement('article');c.className='card';c.innerHTML='<h3></h3><img><small class="measure"></small>';$('cards').append(c);}
+$('all').src=data.sheet;$('boat').src=data.boats;$('cat').src=data.cat;
+$('boatNote').textContent=data.discussion.boats;$('catNote').textContent=data.discussion.cat;
+let timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='Пуск';$('play').setAttribute('aria-pressed','false');}
+function draw(){
+ const scene=data.scenes[Number($('scene').value)], mode=$('mode').value, i=Number($('step').value), final=i===31;
+ const arms=mode==='native'?['cfg_only','parallel','orthogonal','full']:['cfg_only','parallel_matched','orthogonal_matched','full'];
+ $('protocol').textContent=mode==='native'?'Две средние колонки используют естественные величины компонент.':'В двух средних колонках RMS добавки уравнен на каждом шаге.';
+ $('stepText').textContent=final?'Итог · после 30 шагов':'Шаг '+i+' / 30';$('step').setAttribute('aria-valuetext',$('stepText').textContent);
+ $('prev').disabled=i===1;$('next').disabled=final;
+ $('note').textContent=scene.notes[mode];
+ arms.forEach((id,j)=>{const a=scene.arms[id],card=$('cards').children[j];
+  card.querySelector('h3').textContent=a.name;const pic=card.querySelector('img');pic.src=final?a.final:a.steps[i-1];pic.alt=scene.name+' · '+a.name+' · '+$('stepText').textContent;
+  card.querySelector('small').textContent=final?'':'RMS добавки на шаге '+a.rms[i-1].toLocaleString('ru-RU',{minimumFractionDigits:3,maximumFractionDigits:3});
+ });
+}
+function set(n){$('step').value=Math.min(31,Math.max(1,n));draw();}
+$('scene').onchange=$('mode').onchange=$('step').oninput=()=>{stop();draw();};
+$('prev').onclick=()=>{stop();set(+$('step').value-1)};$('next').onclick=()=>{stop();set(+$('step').value+1)};
+$('play').onclick=()=>{if(timer!==null){stop();return}if(+$('step').value===31)set(1);$('play').textContent='Пауза';$('play').setAttribute('aria-pressed','true');timer=setInterval(()=>{set(+$('step').value+1);if(+$('step').value===31)stop();},640)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});draw();
+</script></body></html>

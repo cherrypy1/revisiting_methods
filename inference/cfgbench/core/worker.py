@@ -33,6 +33,17 @@ def _heartbeat(paths: CampaignPaths, jobid: str, **kw) -> None:
     write_json_atomic(paths.heartbeat(jobid), {"ts": time.time(), **kw})
 
 
+def _check_tiif_judge(shard: Shard) -> None:
+    if shard.bench != "tiif":
+        return
+    run = read_json(shard.run_config) if shard.run_config else None
+    expected = (run or {}).get("tiif_judge")
+    current = os.environ.get("TIIF_JUDGE")
+    if (not expected or not current
+            or str(Path(current).expanduser().resolve()) != expected):
+        raise RuntimeError("TIIF_JUDGE must match the judge path recorded in run.json")
+
+
 def run_shard(shard_path) -> None:
     shard = Shard.load(shard_path)
     paths = CampaignPaths(shard.campaign_out).ensure()
@@ -173,6 +184,7 @@ def _run_eval(shard: Shard, paths: CampaignPaths, log, jobid: str) -> None:
 
     workdir = paths.root / "_evalwork" / shard.name
     if pending:
+        _check_tiif_judge(shard)
         shutil.rmtree(workdir, ignore_errors=True)
         workdir.mkdir(parents=True, exist_ok=True)
         _heartbeat(paths, jobid, shard=shard.name, phase="eval",
